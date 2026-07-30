@@ -41,9 +41,9 @@ const navItems = [
         ]
       },
       {
-        label: 'Linguistico economico giuridico',
+        label: 'Liceo Linguistico Economico Giuridico',
         submenu: [
-          { label: 'Linguistico economico giuridico', path: '/linguistico-economico-giuridico' },
+          { label: 'Liceo Linguistico Economico Giuridico', path: '/linguistico-economico-giuridico' },
           { label: 'Perché il Linguistico economico giuridico Montini', path: '/perche-il-linguistico' },
           { label: 'Viaggio Studio – Linguistico', path: '/viaggi-studio-linguistico' },
           { label: 'Cambridge Exam Center', path: '/cambridge-exam-center' }
@@ -135,7 +135,7 @@ const mobileNav = [
       { label: 'Perché il Classico Montini', path: '/perche-il-classico-montini' },
       { label: 'Liceo classico nuovi linguaggi', path: '/liceo-classico-nuovi-linguaggi' },
       { label: 'Viaggi Studio – Classico', path: '/viaggi-studio-classico' },
-      { label: 'Linguistico economico giuridico', path: '/linguistico-economico-giuridico' },
+      { label: 'Liceo Linguistico Economico Giuridico', path: '/linguistico-economico-giuridico' },
       { label: 'Perché il Linguistico economico giuridico', path: '/perche-il-linguistico' },
       { label: 'Viaggio Studio – Linguistico', path: '/viaggi-studio-linguistico' },
       { label: 'Cambridge Exam Center', path: '/cambridge-exam-center' },
@@ -308,7 +308,7 @@ export default function Navbar() {
                             gap: '8px'
                           }}
                         >
-                          <span>{label}</span>
+                          <span style={{ whiteSpace: 'nowrap' }}>{label}</span>
                           <i
                             className="fas fa-chevron-right"
                             style={{
@@ -445,7 +445,7 @@ export default function Navbar() {
                         ? <Link key={label} to="/le-parole-del-rettore">{label}</Link>
                         : label === 'Docenti'
                         ? <Link key={label} to="/docenti">{label}</Link>
-                        : label === 'Linguistico economico giuridico'
+                        : label === 'Liceo Linguistico Economico Giuridico'
                         ? <Link key={label} to="/linguistico-economico-giuridico">{label}</Link>
                         : label === 'Materiali scolastici'
                         ? <Link key={label} to="/materiali-scolastici">{label}</Link>

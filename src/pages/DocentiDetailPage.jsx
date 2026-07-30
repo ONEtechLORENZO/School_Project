@@ -16,25 +16,6 @@ const docentiData = {
       'La passione per lo studio della Parola di Dio e la preghiera sono il cuore e il respiro (nel senso ebraico dei termini) del mio cammino.',
     ]
   },
-  'palmieri-irene': {
-    name: 'Palmieri Irene',
-    // No portrait on file — this previously pointed at Biondi Veronica's photo.
-    bio: [
-      'Sono laureata magistrale in Lingue e letterature moderne europee e americane alla Sapienza di Roma, ma il momento che ha davvero fatto la differenza nel mio percorso è stato l\'Erasmus a Madrid. Vivere immersa nella lingua e nella cultura spagnola mi ha insegnato qualcosa che nessun manuale può trasmettere: una lingua è viva, è relazione, è scoperta continua.',
-      'Oggi sono docente abilitata all\'insegnamento dello spagnolo ed esaminatrice presso l\'Istituto Cervantes di Milano. In questo ruolo valuto le competenze linguistiche degli studenti per le certificazioni ufficiali, un\'esperienza che mi permette di conoscere da vicino le sfide e i progressi di chi studia questa lingua.',
-      'Il mio approccio all\'insegnamento unisce solidità metodologica e attenzione alla dimensione comunicativa. Credo che imparare lo spagnolo significhi acquisire uno strumento concreto per il proprio futuro professionale e personale, ma anche aprirsi a una ricchezza culturale che va dalla letteratura latinoamericana al cinema contemporaneo, dalle tradizioni alle dinamiche sociali del mondo ispanofono.',
-    ]
-  },
-  'palumbo-serena': {
-    name: 'Palumbo Serena',
-    image: '/Palumbo.jpg',
-    bio: [
-      'Nata a Santa Margherita Ligure, nel 2011 conseguo la maturità scientifica e scelgo di cambiare ambito di studi per dedicarmi alle lingue, verso le quali ho sempre nutrito grande interesse. Durante la Laurea Triennale in Lingue e Letterature Straniere per l\'Impresa e il Turismo trascorro cinque mesi in Erasmus a Toulouse: un\'esperienza che mi permette di comprendere quanto sia fondamentale conoscere la lingua e la cultura dei Paesi che studio.',
-      'Dopo la laurea decido di trasferirmi per otto mesi a Dunstable, come au pair, con l\'obiettivo di migliorare il mio inglese. Questa esperienza si rivela preziosa non solo dal punto di vista linguistico, ma anche per una maggiore consapevolezza personale: capisco quanto l\'insegnamento e l\'essere guida per qualcuno diano senso alle mie giornate.',
-      'Nel 2015 mi trasferisco a Bologna per conseguire la Laurea Magistrale in Lingue e Letterature Straniere con specializzazione in Didattica dell\'italiano come L2. Dopo un tirocinio presso una scuola di lingue a Bologna e un\'esperienza nell\'insegnamento dell\'italiano a stranieri a Sestri Levante, nel 2019 mi trasferisco a Milano, dove divento docente di francese in una scuola media.',
-      'L\'anno successivo mi viene proposto di entrare a far parte del Montini come docente di inglese: un\'opportunità che considero uno dei doni più belli che la vita mi abbia fatto!',
-    ]
-  },
   'mussi-luca': {
     name: 'Mussi Luca',
     image: '/Mussi.jpg',

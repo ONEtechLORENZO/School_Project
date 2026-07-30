@@ -79,12 +79,6 @@ export default function LinguisticoPage() {
               <p style={{ fontSize: '13px', color: '#666', margin: 0 }}>Docente di Scienze</p>
             </div>
 
-            {/* Palumbo Serena */}
-            <div style={{ cursor: 'pointer', textAlign: 'center', transition: 'transform 0.2s' }} onClick={() => window.location.href = '/docenti/palumbo-serena'}>
-              <div style={{ width: '100%', aspectRatio: '1', borderRadius: '12px', backgroundImage: 'url(/Palumbo.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', marginBottom: '16px' }}></div>
-              <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#001839', margin: '0 0 8px 0' }}>Palumbo Serena</h3>
-              <p style={{ fontSize: '13px', color: '#666', margin: 0 }}>Docente di Lingue</p>
-            </div>
 
             {/* Gerra Nicoletta */}
             <div style={{ cursor: 'pointer', textAlign: 'center', transition: 'transform 0.2s' }} onClick={() => window.location.href = '/docenti/gerra-nicoletta'}>

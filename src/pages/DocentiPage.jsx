@@ -43,32 +43,9 @@ export default function DocentiPage() {
       {/* DOCENTI GRID */}
       <section className="docenti-grid-section">
         <div className="docenti-grid">
-          {/* DOCENTE 1 */}
-          <div className="docenti-card">
-            <div className="docenti-image-circle docenti-icon-placeholder">
-              <i className="fas fa-user"></i>
-            </div>
-            <h3 className="docenti-name">Però Paolo</h3>
-          </div>
-
-          {/* DOCENTE 2 */}
-          <div className="docenti-card" style={{ cursor: 'pointer' }} onClick={() => handleCardClick('palmieri-irene')}>
-            <div className="docenti-image-circle docenti-icon-placeholder">
-              <i className="fas fa-user"></i>
-            </div>
-            <h3 className="docenti-name">Palmieri Irene</h3>
-          </div>
-
-          {/* DOCENTE 3 */}
           <div className="docenti-card" style={{ cursor: 'pointer' }} onClick={() => handleCardClick('pelullo-andreina')}>
             <div className="docenti-image-circle" style={{ backgroundImage: 'url(/Pelullo.jpeg)', backgroundSize: '110%', backgroundPosition: 'center' }}></div>
             <h3 className="docenti-name">Pelullo Andreina</h3>
-          </div>
-
-          {/* DOCENTE 4 */}
-          <div className="docenti-card" style={{ cursor: 'pointer' }} onClick={() => handleCardClick('palumbo-serena')}>
-            <div className="docenti-image-circle" style={{ backgroundImage: 'url(/Palumbo.jpg)', backgroundSize: '110%', backgroundPosition: 'center' }}></div>
-            <h3 className="docenti-name">Palumbo Serena</h3>
           </div>
 
           {/* DOCENTE 5 */}
@@ -115,11 +92,6 @@ export default function DocentiPage() {
             <h3 className="docenti-name">Cimbro Ilves</h3>
           </div>
 
-          {/* DOCENTE 12 */}
-          <div className="docenti-card">
-            <div className="docenti-image-circle" style={{ backgroundImage: 'url(/Castioni-768x768.jpg)', backgroundSize: '110%', backgroundPosition: 'center' }}></div>
-            <h3 className="docenti-name">Castioni Antonella</h3>
-          </div>
 
           {/* DOCENTE 13 */}
           <div className="docenti-card" style={{ cursor: 'pointer' }} onClick={() => handleCardClick('caccia-daniela')}>

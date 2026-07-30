@@ -51,6 +51,7 @@ import EventoTerraSantaPage from './pages/EventoTerraSantaPage'
 import LiceoClassicoNuoviLinguaggiPage from './pages/LiceoClassicoNuoviLinguaggiPage'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import OpenDaysSection from './components/OpenDaysSection'
 import LogoBar from './components/LogoBar'
 import MissionBanner from './components/MissionBanner'
 import NotizieSection from './components/NotizieSection'
@@ -75,6 +76,7 @@ function HomePage() {
     <>
       <Navbar />
       <Hero />
+      <OpenDaysSection />
       <NotizieSection />
       <LogoBar />
       <MissionBanner />

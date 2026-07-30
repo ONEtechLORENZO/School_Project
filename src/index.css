@@ -56,7 +56,9 @@ a { text-decoration: none; }
   background: var(--crimson-dark);
   border-top: 3px solid rgba(255,255,255,0.25);
   border-radius: 0 0 8px 8px;
-  min-width: 260px;
+  /* Wide enough that the longest label ("Liceo Linguistico Economico
+     Giuridico") stays on one line instead of wrapping. */
+  min-width: 340px;
   box-shadow: 0 12px 32px rgba(0,0,0,0.3);
   z-index: 2000;
   overflow: visible;
@@ -302,6 +304,88 @@ a { text-decoration: none; }
   color: var(--crimson);
   font-size: 42px;
   flex-shrink: 0;
+}
+
+/* ── OPEN DAY ── */
+.openday {
+  background: var(--crimson);
+  padding: 80px;
+}
+.openday-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+.openday-eyebrow {
+  color: rgba(255,255,255,0.7);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+.openday-title {
+  font-size: 44px;
+  font-weight: 900;
+  color: white;
+  margin: 0 0 16px;
+}
+.openday-sub {
+  color: rgba(255,255,255,0.8);
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 720px;
+  margin: 0 auto 48px;
+}
+.openday-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 48px;
+}
+.openday-card {
+  background: var(--navy);
+  border-radius: 18px;
+  padding: 44px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.openday-day {
+  font-size: 64px;
+  font-weight: 900;
+  color: white;
+  line-height: 1;
+}
+.openday-month {
+  font-size: 22px;
+  font-weight: 700;
+  color: white;
+}
+.openday-year {
+  font-size: 15px;
+  color: rgba(255,255,255,0.75);
+}
+.openday-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  color: var(--crimson);
+  padding: 16px 36px;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 800;
+  transition: transform .15s, opacity .2s;
+}
+.openday-btn:hover { transform: translateY(-2px); opacity: 0.92; }
+
+@media (max-width: 768px) {
+  .openday { padding: 60px 24px; }
+  .openday-title { font-size: 32px; }
+  .openday-grid { grid-template-columns: 1fr; gap: 16px; }
+  .openday-day { font-size: 52px; }
 }
 
 /* ── INSTAGRAM SECTION ── */
