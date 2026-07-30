@@ -137,7 +137,11 @@ export default function ContattaciBlock() {
             <div className="contattaci-item">
               <p className="contattaci-subtitle">Preside Vicario (delegato ai nuovi inserimenti)</p>
               <a href="mailto:fabrizio.fassini@istitutomontini.it" className="contattaci-value" style={{ display: 'block' }}>fabrizio.fassini@istitutomontini.it</a>
-              <a href="mailto:fabrizio.fassini@istitutomontinilcll.com" className="contattaci-value" style={{ display: 'block', marginTop: '4px' }}>fabrizio.fassini@istitutomontinilcll.com</a>
+            </div>
+
+            <div className="contattaci-item">
+              <p className="contattaci-subtitle">Per nuovi inserimenti</p>
+              <a href="mailto:fabrizio.fassini@istitutomontinilcll.com" className="contattaci-value" style={{ display: 'block' }}>fabrizio.fassini@istitutomontinilcll.com</a>
             </div>
 
             <div className="contattaci-item">
