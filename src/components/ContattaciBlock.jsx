@@ -1,24 +1,17 @@
 import { useState } from 'react'
-import emailjs from '@emailjs/browser'
-
-// Fallback recipients if EmailJS isn't configured (opens the visitor's mail app).
-const RECIPIENTS = 'segreteria@istitutomontini.it,fabrizio.fassini@istitutomontini.it'
 
 // ─────────────────────────────────────────────────────────────
-//  EMAILJS CONFIG — paste your 3 IDs from https://emailjs.com here.
-//  Until these are filled, the form falls back to opening the mail app.
-//  Get them at: Email Services (Service ID), Email Templates (Template ID),
-//  Account → API Keys (Public Key).
+//  Delivery: FormSubmit (https://formsubmit.co) relays submissions by email —
+//  no account, no keys, works from static hosting. ONE-TIME ACTIVATION: the
+//  very first submission sends an activation email to the recipient below;
+//  after they click "Activate", every submission is delivered to their inbox.
 // ─────────────────────────────────────────────────────────────
-const EMAILJS = {
-  serviceId: 'YOUR_SERVICE_ID',
-  templateId: 'YOUR_TEMPLATE_ID',
-  publicKey: 'YOUR_PUBLIC_KEY',
-}
-const emailjsReady =
-  !EMAILJS.serviceId.startsWith('YOUR_') &&
-  !EMAILJS.templateId.startsWith('YOUR_') &&
-  !EMAILJS.publicKey.startsWith('YOUR_')
+// TESTING recipient — swap back to fabrizio.fassini@istitutomontinilcll.com for production.
+const FORM_RECIPIENT = 'pranav.bhadane@otech.one'
+const FORM_ENDPOINT = `https://formsubmit.co/ajax/${FORM_RECIPIENT}`
+
+// Fallback if the relay is unreachable (opens the visitor's mail app).
+const RECIPIENTS = FORM_RECIPIENT
 
 export default function ContattaciBlock() {
   const [formData, setFormData] = useState({
@@ -53,35 +46,39 @@ export default function ContattaciBlock() {
     }
     setError('')
 
-    // Preferred path: EmailJS delivers straight to the inbox (once configured).
-    if (emailjsReady) {
-      setSending(true)
-      try {
-        await emailjs.send(
-          EMAILJS.serviceId,
-          EMAILJS.templateId,
-          {
-            nome: formData.nome,
-            email: formData.email,
-            telefono: formData.telefono || '—',
-            messaggio: formData.messaggio,
-            reply_to: formData.email,
-            recipients: RECIPIENTS,
-          },
-          { publicKey: EMAILJS.publicKey }
-        )
-        setSubmitted(true)
-        resetForm()
-      } catch (err) {
-        console.error('EmailJS error:', err)
-        setError('Si è verificato un errore durante l\'invio. Riprova o scrivici via email.')
-      } finally {
-        setSending(false)
-      }
+    // Preferred path: FormSubmit relays the submission straight to the inbox.
+    setSending(true)
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          'Nome e Cognome': formData.nome,
+          // FormSubmit uses the "email" field as the Reply-To address.
+          email: formData.email,
+          Telefono: formData.telefono || '—',
+          Messaggio: formData.messaggio,
+          _subject: `Richiesta di contatto dal sito - ${formData.nome || 'Sito web'}`,
+          _template: 'table',
+          _captcha: 'false', // the form has its own anti-spam question above
+        }),
+      })
+      if (!res.ok) throw new Error(`FormSubmit HTTP ${res.status}`)
+      // FormSubmit can answer 200 with success:"false" (e.g. before activation) —
+      // treat that as a failure too, so the visitor is never shown a false "sent".
+      const out = await res.json()
+      if (String(out.success) !== 'true') throw new Error(`FormSubmit: ${out.message || 'not delivered'}`)
+      setSubmitted(true)
+      resetForm()
+      setSending(false)
       return
+    } catch (err) {
+      console.error('FormSubmit error:', err)
+      setSending(false)
+      // fall through to the mailto fallback below
     }
 
-    // Fallback (EmailJS not yet configured): open the visitor's mail app.
+    // Fallback (relay unreachable): open the visitor's mail app.
     const subject = `Richiesta di contatto dal sito - ${formData.nome || 'Sito web'}`
     const body =
       `Nome e Cognome: ${formData.nome}\n` +

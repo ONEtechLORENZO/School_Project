@@ -15,23 +15,11 @@ export default function Hero() {
         backgroundRepeat: 'no-repeat',
       }}
     >
-      <div className="hero-content">
+      <div className="hero-content hero-openday-hero">
         <p className="hero-eyebrow">Istituto G.B. Montini</p>
-        <h1>
-          <span>Dove il sapere</span><br />
-          prende forma
+        <h1 className="hero-openday-h1">
+          <span>Montini Open Day</span>
         </h1>
-        <p className="hero-sub">
-          Scegli tra Liceo Classico e Liceo Linguistico Economico Giuridico: la tua formazione,
-          la nostra missione.
-        </p>
-        <Link to="/iscrizioni" className="btn-crimson" style={{ fontSize: '17px', padding: '16px 34px' }}>
-          Iscriviti al Montini &nbsp;<i className="fas fa-arrow-up-right-from-square" style={{ fontSize: '13px' }}></i>
-        </Link>
-      </div>
-
-      <aside className="hero-openday">
-        <h2 className="hero-openday-title">Montini Open Day</h2>
         <p className="hero-openday-lead">Iscriviti all’Open Day dell’Istituto Montini.</p>
         <ul className="hero-openday-list">
           <li>Quando? Dalle ore 10.00 indicativamente fino alle 12.00.</li>
@@ -44,14 +32,17 @@ export default function Hero() {
           <li>Per iscriversi è necessario compilare il modulo per una delle date disponibili:</li>
         </ul>
         <div className="hero-openday-dates">
-          <span className="hero-openday-dates-label">Iscrizione</span>
+          <span className="hero-openday-dates-label">Iscrizione -</span>
           {openDayDates.map((label) => (
             <span key={label} className="hero-openday-date">
               {label}
             </span>
           ))}
         </div>
-      </aside>
+        <Link to="/iscrizioni" className="btn-crimson" style={{ fontSize: '17px', padding: '16px 34px' }}>
+          Iscriviti al Montini &nbsp;<i className="fas fa-arrow-up-right-from-square" style={{ fontSize: '13px' }}></i>
+        </Link>
+      </div>
     </section>
   )
 }
