@@ -6,8 +6,9 @@ import { useState } from 'react'
 //  very first submission sends an activation email to the recipient below;
 //  after they click "Activate", every submission is delivered to their inbox.
 // ─────────────────────────────────────────────────────────────
-// TESTING recipient — swap back to fabrizio.fassini@istitutomontinilcll.com for production.
-const FORM_RECIPIENT = 'pranav.bhadane@otech.one'
+// Production recipient. NOTE: a new recipient must click FormSubmit's one-time
+// "Activate Form" email (sent on the first submission) before delivery starts.
+const FORM_RECIPIENT = 'fabrizio.fassini@istitutomontinilcll.com'
 const FORM_ENDPOINT = `https://formsubmit.co/ajax/${FORM_RECIPIENT}`
 
 // Fallback if the relay is unreachable (opens the visitor's mail app).
