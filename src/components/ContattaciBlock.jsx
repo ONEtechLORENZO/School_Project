@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 
 // ─────────────────────────────────────────────────────────────
 //  Delivery: FormSubmit (https://formsubmit.co) relays submissions by email —
@@ -245,6 +246,10 @@ export default function ContattaciBlock() {
                 {error}
               </p>
             )}
+
+            <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.8)', lineHeight: 1.6, margin: '0 0 12px 0' }}>
+              I dati inviati sono trattati secondo l'<Link to="/privacy-e-cookie-policy" style={{ color: '#34b8fe', textDecoration: 'underline' }}>informativa privacy</Link>.
+            </p>
 
             <button type="submit" className="form-button" disabled={sending}>
               {sending ? 'Invio in corso…' : 'Invia'}

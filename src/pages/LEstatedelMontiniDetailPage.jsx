@@ -103,6 +103,43 @@ const estateData = {
     content: [
       "Un'occasione di vicinanza agli ospiti di Casa Moresco di don Orione. Volontariato con persone disabili adulte e anche occasione per vivere intensamente le relazioni, apprezzando la bellezza della natura"
     ]
+  },
+  'bogliasco-2026': {
+    title: 'Bogliasco 2026',
+    subtitle: 'Liguria – Bogliasco (GE). Piccolo Cottolengo di Don Orione, Centro Residenziale Casa Moresco e Centro Diurno Alzheimer',
+    content: [
+      "Ormai da diciotto anni il Montini non manca di essere presente con i suoi studenti a Bogliasco.",
+      "Quattro giorni vissuti accanto a persone fragili, per scoprire che il tempo donato agli altri è anche un tempo che fa crescere. Accanto a persone con disabilità e ad anziani malati di Alzheimer, i nostri studenti hanno sperimentato la responsabilità, l'ascolto e la capacità di entrare in relazione con l'altro. Accogliere, ascoltare, prendersi cura: gesti semplici che hanno insegnato ai nostri ragazzi il valore della relazione e della gratuità. Un'esperienza che lascia nel cuore domande, incontri e una maggiore consapevolezza del dono che ciascuno può essere per l'altro."
+    ]
+  },
+  'vicoforte-2026': {
+    title: 'Vicoforte 2026',
+    subtitle: 'Piemonte – Vicoforte (CN). Monastero di clausura Clarisse',
+    content: [
+      "Per la prima volta accanto alle Clarisse: lavoro, preghiera e incontro.",
+      "Nel monastero abbiamo vissuto giorni di lavoro intenso e concreto: dalla cura dell'orto alla potatura, dalla raccolta della frutta alla pulizia degli ambienti e degli arredi. Abbiamo lavorato fianco a fianco con le suore, condividendo con loro non solo la fatica, ma anche il dialogo, la preghiera e momenti di confronto personale, alcuni dei quali particolarmente profondi. In questa vicinanza semplice e quotidiana abbiamo scoperto una bellezza inattesa: quella di un lavoro duro, interrotto dalla preghiera, dall'ascolto e da un sorriso. Un'esperienza di prossimità concreta e spirituale che ha lasciato in ciascuno una domanda e una ricchezza da portare con sé."
+    ]
+  },
+  'palermo-2026': {
+    title: 'Palermo 2026',
+    subtitle: "Sicilia – Palermo (PA). Suore di Carità (dette di Maria Bambina), Associazione Il Lievito e Quartiere Zen",
+    content: [
+      "Da sempre l'esperienza impegnativa pluriennale più attesa dagli studenti del triennio.",
+      "La settimana di volontariato vissuta a Palermo, insieme all'Associazione Il Lievito e alle Suore di Carità, ci ha portato nel quartiere Zen, dove abbiamo incontrato bambini e famiglie attraverso l'animazione di strada. È stato anche un viaggio nella storia e nella cultura della città, ma soprattutto un percorso di educazione alla legalità.",
+      "Attraverso testimonianze, incontri e luoghi simbolici, abbiamo conosciuto persone che hanno scelto di opporsi alla mafia e di spendere la propria vita per il bene comune. Le loro storie ci hanno aiutato a comprendere che la legalità non è soltanto il rispetto delle regole, ma una scelta quotidiana di responsabilità e di cura degli altri. Ogni giornata è stata accompagnata anche da un percorso spirituale con le suore, fatto di preghiera, riflessione e condivisione, che ci ha aiutato a crescere nel nostro cammino di fede.",
+      "Un'esperienza che ci ha lasciato consapevolezza e il desiderio di sentirci protagonisti nella costruzione di una società più giusta."
+    ]
+  },
+  'cammino-santiago-2026': {
+    title: 'Cammino di Santiago 2026',
+    subtitle: 'Spagna – Galizia – Santiago de Compostela – Cammino Francese. Terzo pellegrinaggio del Montini sulla tomba di San Giacomo',
+    content: [
+      "Per chi camminiamo? Un viaggio nella fatica, nella fede e nella bellezza",
+      "Venti tra studenti ed ex studenti hanno condiviso il Cammino verso Santiago de Compostela, vivendo insieme un'esperienza di fede e di fraternità. La meta non era semplicemente un traguardo, ma la tomba dell'apostolo san Giacomo, verso cui abbiamo camminato come pellegrini.",
+      "Ogni giorno ci siamo lasciati accompagnare dalla domanda: \"Per chi camminiamo?\" Nelle nostre riflessioni, preparate grazie al contributo di ciascuno, ci siamo interrogati su che cosa significhi fare fatica e se ne valga davvero la pena. La fatica dei passi, condivisa con gli altri, è diventata così occasione di ascolto, preghiera e riscoperta di ciò che dà senso al nostro cammino.",
+      "A fare da compagna di viaggio è stata anche la bellezza della natura: sentieri, boschi, piccoli villaggi, chiese, silenzi, ma anche i pellegrini del mondo che insieme a noi procedevano verso Santiago.",
+      "Un pellegrinaggio vissuto insieme, nel quale il cammino esteriore ha accompagnato un cammino interiore, verso una meta capace di parlare alla fede e alla vita."
+    ]
   }
 }
 

@@ -4,6 +4,46 @@ import Footer from '../components/Footer'
 import ScrollTop from '../components/ScrollTop'
 import VideoTour from '../components/VideoTour'
 
+// Omelia per il 50° del Liceo Montini (Google Doc "50° Liceo Montini"), testo integrale.
+const omeliaAnfore = [
+  {
+    acqua: 'C’è la prima anfora, l’anfora piena di domande, interessi, curiosità. La curiosità si riempie fino all’orlo di informazioni, notizie, dettagli particolari e inutili. La curiosità pascola sui social. Le domande imbarazzanti cercano risposte in internet, la rete che sa tutto e che risponde senza imbarazzo a ogni domanda e supplisce a ogni dimenticanza. Della curiosità è piena l’anfora. Ma la curiosità vive nella confusione, si abitua alla confidenza, prende tutto per vero e finisce per non credere a niente.',
+    vino: ['La parola di Gesù fa che l’acqua della curiosità insaziabile diventi “verità”, la luce che illumina i passi, il criterio che distingue il vero dal falso, la sapienza che rende lieti e saggi. La missione della scuola è infatti di accompagnare ciascuno a dissetarsi di quello che è vero, a incontrare Gesù che è la verità.'],
+  },
+  {
+    acqua: 'C’è la seconda anfora, l’anfora piena del desiderio di essere amati. Il desiderio di essere amati è in sostanza il desiderio di essere felici. Perciò ci sono quelli che cercano di rendersi interessanti, di guadagnarsi l’affetto, di legare a sé le persone perché siano una specie di conferma del fatto che meriti l’amore perché sei bella, giovane, attraente, simpatica. Ma il desiderio di essere amati è minacciato dall’impressione di non essere amati abbastanza, di non essere mai sicuri dell’amore delle persone che si vorrebbero legare a sé, possedere, poter dire: sei mia, sei mio.',
+    vino: ['La parola di Gesù fa che l’acqua del desiderio di essere amati diventi “amore”, cioè arte di amare, decisione di dedizione. Non pretesa, ma offerta. La dinamica della comunità scolastica è ambiente propizio per costruire relazioni di dedizione più che esperienze di infatuazioni, vino, piuttosto che acqua.'],
+  },
+  {
+    acqua: 'C’è la terza anfora, l’anfora piena fino all’orlo del fascino della bellezza. Il desiderio di essere bella, bello, induce a molti confronti che si concludono spesso con una frustrazione: non sono affascinante come altri. La bellezza è un mito che impegna anche in molti sacrifici, esercizi sportivi, cura per le apparenze, trucco per essere artificiosamente quello che non si è naturalmente. E il risultato è sempre insoddisfacente.',
+    vino: [
+      'La parola di Gesù fa che l’acqua della bellezza diventi il vino buono, cioè lo splendore della gloria di Dio che riempie la terra e rivela il segreto della bellezza che non è l’apparenza, ma l’attrattiva del bene.',
+      'La scuola che percorre le culture dei popoli e dei secoli può introdurre nella contemplazione del bello e nella comprensione del suo segreto. “bruna sono, ma bella … non state a guardare se sono bruna, perché il sole mi ha abbronzato” (cfr. Ct 1,5).',
+    ],
+  },
+  {
+    acqua: 'C’è la quarta anfora, l’anfora piena fino all’orlo dell’espressione, del bisogno di esprimersi. Il bisogno di esprimersi nasce dal desiderio di comunicare quello che penso, quello che amo, quello che voglio. E nel comunicare sempre si sperimenta la frustrazione di non farsi capire: non riesco a far capire alle persone che amo quanto le ami, non riesco a esprimere quello che penso e sento in modo che sia capito e apprezzato.',
+    vino: [
+      'La parola di Gesù fa che l’acqua del comunicare diventi il vino buono dell’essere in comunione, di quel percorso sempre incompiuto fino al compimento nel condividere la vita, la luce, la verità di Dio.',
+      'La scuola che insegna a parlare e a scrivere, a disegnare e a fare musica, incoraggia esercizi di linguaggio e di silenzio, di ascolto e di pazienza che portano a maturità la capacità espressiva.',
+    ],
+  },
+  {
+    acqua: 'C’è la quinta anfora, l’anfora piena fino all’orlo di preghiera. La preghiera è quel rivolgersi a Dio che esprime l’invocazione per ciò che supera le possibilità umane, che chiede l’impossibile necessario, cioè la salute, quando la malattia è troppo grave, il successo, quando l’insuccesso è già annunciato, l’oggetto di un desiderio quando il desiderio è insensato.',
+    vino: [
+      'La parola di Gesù fa che l’acqua della preghiera infantile diventi il vino buono della preghiera di abbandono, di ringraziamento, di fiducia, l’esperienza di amicizia e confidenza che alimenta la gioia di dimorare in Dio.',
+      'La scuola visita la religiosità dei popoli, i testi sacri delle religioni e riconosce l’originalità cristiana.',
+    ],
+  },
+  {
+    acqua: 'C’è la sesta anfora, l’anfora piena fino all’orlo di passioni. Le passioni sono quella forma ardente del desiderio che vive l’amore come possesso, la rabbia come aggressione, il piacere come accondiscendenza alla volgarità delle pulsioni e degli istinti. La passione arde di desiderio e si scontra con la frustrazione dell’insoddisfazione.',
+    vino: [
+      'La parola di Gesù fa che l’acqua delle passioni diventi l’ardore per il bene in una disciplina degli affetti, in una conversione dal pretendere al donare, fino all’estasi dell’esultanza.',
+      'La scuola propone e accompagna nell’apprendistato di disciplina che mette ordine nei rapporti, nel fantasticare, nella resistenza al capriccio della voglia e non voglia.',
+    ],
+  },
+]
+
 export default function ParoleRettorePage() {
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -384,6 +424,41 @@ export default function ParoleRettorePage() {
               Il tuo browser non supporta l'elemento audio.
             </audio>
           </div>
+        </div>
+      </section>
+
+      {/* OMELIA PER IL CINQUANTESIMO */}
+      <section style={{ backgroundColor: 'white', padding: '100px 80px' }}>
+        <div style={{ maxWidth: '900px', margin: '0 auto', color: '#333' }}>
+          <p style={{ fontSize: '14px', fontWeight: 600, color: '#0078bd', textTransform: 'uppercase', letterSpacing: '2px', margin: '0 0 12px 0' }}>
+            50° Liceo Montini · Celebrazione Eucaristica · Milano, 12 settembre 2026
+          </p>
+          <h2 style={{ fontSize: '48px', fontWeight: 900, color: '#001839', margin: '0 0 8px 0', lineHeight: 1.1 }}>
+            Fino all’orlo
+          </h2>
+          <p style={{ fontSize: '16px', fontStyle: 'italic', color: '#666', margin: '0 0 12px 0' }}>(Gv 2,7)</p>
+          <p style={{ fontSize: '16px', fontWeight: 600, color: '#001839', margin: '0 0 40px 0' }}>
+            Omelia di Mons. Mario Delpini per il Cinquantesimo del Liceo Montini
+          </p>
+
+          <p style={{ fontSize: '18px', lineHeight: 1.8, fontWeight: 700, color: '#001839', margin: '0 0 16px 0' }}>
+            Le sei immense anfore di pietra.
+          </p>
+          <p style={{ fontSize: '17px', lineHeight: 1.8, margin: '0 0 16px 0' }}>
+            I servitori obbedienti e volonterosi riempiono fino all’orlo le anfore di pietra, enormi e pesanti. Le riempiono d’acqua. Ma quello che serve è il vino.
+          </p>
+          <p style={{ fontSize: '17px', lineHeight: 1.8, fontStyle: 'italic', margin: '0 0 40px 0' }}>
+            Di quale acqua sono piene le anfore?
+          </p>
+
+          {omeliaAnfore.map((a, i) => (
+            <div key={i} style={{ borderLeft: '4px solid #34b8fe', paddingLeft: '24px', margin: '0 0 36px 0' }}>
+              <p style={{ fontSize: '17px', lineHeight: 1.8, margin: '0 0 14px 0' }}>{a.acqua}</p>
+              {a.vino.map((v, j) => (
+                <p key={j} style={{ fontSize: '17px', lineHeight: 1.8, margin: '0 0 14px 0', color: '#001839', fontWeight: j === 0 ? 600 : 400 }}>{v}</p>
+              ))}
+            </div>
+          ))}
         </div>
       </section>
 

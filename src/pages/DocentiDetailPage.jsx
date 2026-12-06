@@ -86,15 +86,6 @@ const docentiData = {
       'Dal 1989 è docente di Storia e Filosofia presso il Liceo Classico G. B. Montini (Milano) e dall\'anno accademico 2012-2013 sino all\'anno accademico 2002-2021 ha tenuto un seminario presso la Dragan University Golden Age (Milano) dal titolo Protagonisti del pensiero occidentale. Dalla stagione teatrale 2016-2017 sino al 2019-2020 ha collaborato con il Teatro Carcano alla stesura di percorsi didattici e di approfondimento per gli spettacoli destinati alle scuole medie superiori.',
     ]
   },
-  'biondi-veronica': {
-    name: 'Biondi Veronica',
-    image: '/Biondi.png',
-    bio: [
-      'Conoscere le lingue significa aprirsi al mondo, alle sue meravigliose possibilità e al prossimo. Dopo la laurea magistrale in lingue e letterature straniere presso l\'Università degli Studi di Milano e un master in Management for Performing Arts presso SDA Bocconi, lavoro per diversi anni nel settore educational ma in azienda – nell\'ambito del marketing e della comunicazione.',
-      'Qualche anno fa mi ritrovo a un bivio e scelgo di mettermi in gioco, abilitarmi all\'insegnamento della lingua inglese e francese, seguendo la strada che sentivo essere l\'unica giusta per me. Da quel momento sono rinata e ogni giorno entro in aula ripensando a una bellissima lezione di filosofia vissuta al liceo, da studentessa. Spiegando Eraclito il mio adorato professore ci disse che "nessun uomo entra mai due volte nello stesso fiume, perché il fiume non è mai lo stesso, ed egli non è lo stesso uomo". Noi docenti, e i nostri ragazzi, siamo il frutto degli sguardi che ci hanno saputo cogliere e accogliere, delle parole e delle esperienze vissute…questo per me significa insegnare.',
-      'Quando non sono in classe mi dedico alla mia famiglia, a mio marito, alle mie figlie, e allo stare il più possibile a contatto con la natura e l\'arte.',
-    ]
-  },
   'beretta-elena': {
     name: 'Beretta Elena',
     image: '/Beretta-768x768.jpg',
@@ -123,6 +114,33 @@ const docentiData = {
       'Nel corso di questi anni ho seguito numerosi trial clinici di fase 3 e 4 in ambito pediatrico, cardiovascolare, dermatologico e osteoarticolare, coordinando studi multicentrici, gestendo farmaci sperimentali, partecipando a teleconference internazionali e occupandomi della progettazione di strumenti operativi specifici per gli studi. Un lavoro rigoroso, preciso e ad alta responsabilità, che mi ha insegnato il valore dell\'organizzazione, del lavoro in team e dell\'attenzione al dettaglio.',
       'Dal 2013 ho scelto di portare questa esperienza nel mondo della scuola, diventando insegnante di Scienze e Chimica nella scuola secondaria. Dal 2014 insegno stabilmente presso l\'Istituto Montini di Milano, dove affianco alla didattica tradizionale un approccio pratico, laboratoriale e attento allo sviluppo del pensiero critico degli studenti. Ho partecipato anche alle commissioni per gli esami preliminari di Stato per la materia Chimica, consolidando ulteriormente il mio ruolo professionale in ambito educativo.',
       'Credo molto nella formazione continua: ho conseguito l\'abilitazione professionale come farmacista, una certificazione Good Clinical Practice in lingua inglese a Berlino, il certificato EIPASS per le competenze informatiche e, più recentemente, una formazione specifica sul debate matematico, che utilizzo per stimolare il confronto e l\'argomentazione in classe. Accanto al lavoro, coltivo da anni un forte impegno nel sociale: sono presidente dell\'associazione "Amici per crescere", che dal 2006 sostiene ragazzi affidati ai servizi sociali dal Tribunale dei Minori. Un\'esperienza che considero parte integrante del mio percorso umano e professionale. In sintesi, mi definisco una persona curiosa, affidabile e appassionata, con una formazione scientifica solida e una naturale vocazione educativa, capace di muoversi con competenza sia nei contesti accademici sia in quelli applicativi e relazionali.',
+    ]
+  },
+  'aiello-lorenzo': {
+    name: 'Aiello Lorenzo',
+    image: '/Lorenzo%20Aiello.png',
+    bio: [
+      'Dopo la maturità classica, decido di proseguire gli studi universitari con l\'idea chiara di seguire la passione che mi ha acceso sin da piccolo: la storia. Conseguita la triennale in Storia all\'Università degli Studi di Milano con una votazione di 110 e lode, completo il mio iter universitario presso il medesimo ateneo, ottenendo la laurea magistrale in Scienze Storiche in Storia Contemporanea. Durante la magistrale svolgo anche un Erasmus alla Stockholm University, grazie al quale entro in contatto con nuove metodologie di ricerca e di didattica storica. Il percorso di studi accademici termina con la pubblicazione di un articolo su Storia Urbana, rivista accademica di fascia A, derivato dai risultati ottenuti dalla mia tesi di ricerca magistrale.',
+      'L\'esperienza nel mondo delle risorse umane mi ha fatto capire che la mia vera vocazione era altrove: l\'insegnamento. Entrare a far parte del Montini come docente di storia e filosofia rappresenta una sfida, ma anche e soprattutto l\'opportunità straordinaria di poter coniugare la passione per la storia con la vocazione dell\'insegnamento.',
+      'In classe cerco di insegnare la storia non come una successione di eventi e date, ma come uno strumento efficace per affrontare il mondo in cui viviamo: dal riconoscere le fake news tramite l\'analisi delle fonti al distinguere un fatto da un\'opinione.',
+    ]
+  },
+  'ercoli-elisa': {
+    name: 'Ercoli Elisa',
+    image: '/ELISA%20ERCOLI.png',
+    bio: [
+      'Dopo aver conseguito la laurea triennale in Lingue e Letterature Straniere (L-12) e la laurea magistrale in Lingue e Letterature Moderne Europee e Americane (LM-37), ho consolidato la mia passione per il mondo linguistico e l\'insegnamento, completando successivamente il percorso con master abilitante in didattica della lingua.',
+      'Oggi lavoro come docente di inglese e spagnolo nella scuola secondaria, un ruolo che mi permette di unire la passione per le lingue all\'educazione e alla guida delle nuove generazioni. Nel corso della mia esperienza professionale ho avuto l\'opportunità di coordinare soggiorni studio all\'estero per i ragazzi, accompagnandoli in esperienze formative fondamentali per la loro crescita linguistica e personale.',
+      'Parallelamente all\'insegnamento, dal 2023 sono educatrice cinofila certificata: un percorso nato dall\'amore per i cani e dal desiderio di comprendere a fondo la comunicazione e la relazione con loro.',
+    ]
+  },
+  'macrelli-laura': {
+    name: 'Macrelli Laura',
+    image: '/LAURA%20MACRELLI.png',
+    bio: [
+      'Laureata in Lingue e Letterature europee ed extraeuropee nel 2024, ho scelto una sola lingua e le ho dedicato tutti i miei studi: il francese. Oggi cerco di insegnare e trasmettere la mia grande passione e sto per conseguire un master in insegnamento dell\'italiano come lingua seconda: ogni giorno ho una conferma in più che questa è la mia strada.',
+      'Per me insegnare una lingua significa costruire ponti. Una lingua non è solo grammatica e vocabolario: permette l\'integrazione, crea unione, è il modo più autentico per incontrare l\'altro e aprirsi a culture diverse. Che si tratti di far scoprire il francese ai miei studenti o di accompagnare chi arriva da lontano nell\'apprendimento dell\'italiano, il mio desiderio è aprire quante più strade possibili.',
+      'Fuori dalla scuola mi trovate su un campo da tennis o immersa nella natura: lo sport e l\'aria aperta sono il mio modo di ricaricarmi.',
     ]
   },
 }

@@ -2,9 +2,9 @@ import { Link } from 'react-router-dom'
 
 const links = [
   { label: 'Supporto agli studenti', path: '/supporto-agli-studenti' },
-  { label: 'Regolamenti e documenti', path: '/regolamento' },
+  { label: 'Regolamenti e documenti', path: '/regolamenti' },
   { label: 'Certificazioni', path: '/certificazioni-e-sperimentazioni' },
-  { label: 'Materiali scolastici', path: '/materiali-scolastici' },
+  { label: 'Materiali e libri di testo', path: '/materiali-e-libri-di-testo' },
   { label: 'Offerta formativa', path: '/liceo-classico-montini' },
 ]
 

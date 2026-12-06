@@ -81,14 +81,18 @@ export default function MontinialiDetailPage() {
                 📌 Dove si trova
               </h3>
 
-              <div style={{ marginBottom: '30px', borderRadius: '12px', overflow: 'hidden', height: '400px' }}>
-                <iframe
-                  title="Campo Giuriati Milano"
-                  style={{ border: 0, width: '100%', height: '100%' }}
-                  src="https://www.google.com/maps?q=Campo%20Giuriati%20Milano&output=embed"
-                  allowFullScreen=""
-                  loading="lazy"
-                ></iframe>
+              {/* Link instead of an embedded map: an embedded Google Map sets
+                  third-party cookies, which the privacy policy (§8) excludes. */}
+              <div style={{ marginBottom: '30px' }}>
+                <p style={{ fontSize: '16px', margin: '0 0 16px 0' }}>Campo Giuriati, Milano</p>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Campo%20Giuriati%20Milano"
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', backgroundColor: '#34b8fe', color: '#001839', padding: '14px 32px', borderRadius: '24px', textDecoration: 'none', fontWeight: 600, fontSize: '15px' }}
+                >
+                  <i className="fas fa-map-location-dot"></i> Apri in Google Maps
+                </a>
               </div>
 
               <hr style={{ borderColor: 'rgba(255,255,255,0.3)', margin: '40px 0' }} />

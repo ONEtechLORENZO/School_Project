@@ -57,7 +57,7 @@ export default function MaterialiScolasticiPage() {
         <div className="hero-content" style={{ maxWidth: '900px' }}>
           <p className="hero-eyebrow">Istituto G.B. Montini</p>
           <h1 style={{ fontSize: '52px' }}>
-            <span style={{ backgroundColor: '#001839', color: 'white', padding: '12px 24px', display: 'inline-block', marginRight: '8px' }}>Materiali</span> Scolastici
+            <span style={{ backgroundColor: '#001839', color: 'white', padding: '12px 24px', display: 'inline-block', marginRight: '8px' }}>Materiali</span> e libri di testo
           </h1>
         </div>
       </section>

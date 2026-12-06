@@ -114,7 +114,7 @@ export default function RegolamentoContent() {
       <section className="regolamento-content-white">
         <div className="regolamento-header-badge-white">
           <i className="fas fa-book"></i>
-          <span>REGOLAMENTO</span>
+          <span>REGOLAMENTO ORGANI COLLEGIALI</span>
         </div>
         <div className="regolamento-articles">
           {articlesWhite.map((art, i) => (

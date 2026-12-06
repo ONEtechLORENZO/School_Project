@@ -19,14 +19,14 @@ export default function CompetenzeSTEMPage() {
       <section
         className="hero"
         style={{
-          backgroundImage: `linear-gradient(to right, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.35) 100%), url(/Competenze%20STEM.png)`,
+          backgroundImage: `linear-gradient(to right, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.35) 100%), url(/Bandi%20Europei.png)`,
           backgroundSize: 'cover',
           backgroundPosition: 'center 25%',
           backgroundRepeat: 'no-repeat',
         }}
       >
         <div className="hero-content" style={{ maxWidth: '900px' }}>
-          <p className="hero-eyebrow">Istituto G.B. Montini</p>
+          <p className="hero-eyebrow">Bandi e progetti</p>
           <h1 style={{ fontSize: '48px' }}>
             <span style={{ backgroundColor: '#001839', color: 'white', padding: '12px 24px', display: 'inline-block', marginRight: '8px' }}>Competenze STEM</span> e multilinguistiche
           </h1>

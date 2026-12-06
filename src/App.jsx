@@ -49,6 +49,13 @@ import CinqueMillePage from './pages/CinqueMillePage'
 import CertificazioniLatinaPage from './pages/CertificazioniLatinaPage'
 import EventoTerraSantaPage from './pages/EventoTerraSantaPage'
 import LiceoClassicoNuoviLinguaggiPage from './pages/LiceoClassicoNuoviLinguaggiPage'
+import FondatorePage from './pages/FondatorePage'
+import PN2127Page from './pages/PN2127Page'
+import CompetenzeSTEMPage from './pages/CompetenzeSTEMPage'
+import RiduzioneDivariPage from './pages/RiduzioneDivariPage'
+import BilancioPage from './pages/BilancioPage'
+import BilancioSocialePage from './pages/BilancioSocialePage'
+import PrivacyPage from './pages/PrivacyPage'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import LogoBar from './components/LogoBar'
@@ -112,6 +119,7 @@ function App() {
       <Route path="/" element={<HomePage />} />
       <Route path="/iscrizioni" element={<IscrizioniPage />} />
       <Route path="/contributi-economici" element={<ContributiPage />} />
+      <Route path="/regolamenti" element={<RegolamentoPage />} />
       <Route path="/regolamento" element={<RegolamentoPage />} />
       <Route path="/pagamenti" element={<PagamentiPage />} />
       <Route path="/contattaci" element={<ContattaciPage />} />
@@ -119,11 +127,18 @@ function App() {
       <Route path="/calendario" element={<CalendarioPage />} />
       <Route path="/montiniadi-2026" element={<MontinialiDetailPage />} />
       <Route path="/centro-culturale-50-anni" element={<CentroCulturaleDetailPage />} />
+      <Route path="/trasparenza" element={<DocumentazioneObbligatoriaPage />} />
       <Route path="/documentazione-obbligatoria" element={<DocumentazioneObbligatoriaPage />} />
       <Route path="/dl-73-2021-e-sostegni-bis" element={<DL73Page />} />
       <Route path="/contributi-pubblici" element={<ContributiPubbliciPage />} />
+      <Route path="/bandi-e-progetti" element={<BandiEuropeiPage />} />
+      <Route path="/bandi-e-progetti/pn-2021-2027" element={<PN2127Page />} />
+      <Route path="/bandi-e-progetti/competenze-stem" element={<CompetenzeSTEMPage />} />
+      <Route path="/bandi-e-progetti/riduzione-dei-divari" element={<RiduzioneDivariPage />} />
       <Route path="/bandi-europei" element={<BandiEuropeiPage />} />
       <Route path="/cooperativa-milano-15" element={<CooperativaMilano15Page />} />
+      <Route path="/bilancio" element={<BilancioPage />} />
+      <Route path="/bilancio-sociale" element={<BilancioSocialePage />} />
       <Route path="/visura-cooperativa" element={<VisuraCooperativaPage />} />
       <Route path="/iban-e-pagamenti" element={<IBANPagamentiPage />} />
       <Route path="/regolamento-cooperativa" element={<RegolamentoCooperativaPage />} />
@@ -152,6 +167,7 @@ function App() {
       <Route path="/5x1000" element={<CinqueMillePage />} />
       <Route path="/certificazioni-lingua-latina" element={<CertificazioniLatinaPage />} />
       <Route path="/eventi/esperienza-estiva-terra-santa" element={<EventoTerraSantaPage />} />
+      <Route path="/materiali-e-libri-di-testo" element={<MaterialiScolasticiPage />} />
       <Route path="/materiali-scolastici" element={<MaterialiScolasticiPage />} />
       <Route path="/certificazioni-e-sperimentazioni" element={<CertificazioniPage />} />
       <Route path="/le-nostre-iniziative" element={<LeNostreIniziativePage />} />
@@ -160,6 +176,10 @@ function App() {
       <Route path="/l-estate-del-montini" element={<LEstatedelMontiniPage />} />
       <Route path="/l-estate-del-montini/:slug" element={<LEstatedelMontiniDetailPage />} />
       <Route path="/centro-culturale-don-carlo-calori" element={<CentroCulturalePage />} />
+      <Route path="/il-fondatore" element={<FondatorePage />} />
+      <Route path="/privacy-e-cookie-policy" element={<PrivacyPage />} />
+      <Route path="/privacy-policy" element={<PrivacyPage />} />
+      <Route path="/cookie-policy" element={<PrivacyPage />} />
     </Routes>
   )
 }

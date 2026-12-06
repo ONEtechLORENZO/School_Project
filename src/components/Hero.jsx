@@ -1,8 +1,12 @@
 import { Link } from 'react-router-dom'
 import heroBg from '../assets/hero-bg.png'
 
-// Open Day dates shown as plain labels (no links).
-const openDayDates = ['7 Novembre', '28 Novembre', '09 Gennaio']
+// Open Day dates, each linked to its own Google Form (public "viewform" links).
+const openDayDates = [
+  { label: '31 Ottobre', form: 'https://docs.google.com/forms/d/e/1FAIpQLScK9z92J6ht2ZoLi-H3OEA-xNiMlY_EPocGSBZ-PHwHC_pTQw/viewform' },
+  { label: '28 Novembre', form: 'https://docs.google.com/forms/d/e/1FAIpQLSc28hYXe-YfqrMXeZSg62QZ5v20HqDi3AxXwcEp_FxCsZfCgA/viewform' },
+  { label: '9 Gennaio', form: 'https://docs.google.com/forms/d/e/1FAIpQLSe0lfGdvyu3sh5iOHxQ_UswKFEjBK-2S7-H80Ku-F7iUpC6LA/viewform' },
+]
 
 export default function Hero() {
   return (
@@ -33,10 +37,18 @@ export default function Hero() {
         </ul>
         <div className="hero-openday-dates">
           <span className="hero-openday-dates-label">Iscrizione -</span>
-          {openDayDates.map((label) => (
-            <span key={label} className="hero-openday-date">
-              {label}
-            </span>
+          {openDayDates.map((d) => (
+            <a
+              key={d.label}
+              href={d.form}
+              target="_blank"
+              rel="noreferrer"
+              className="hero-openday-date"
+              title={`Prenota l'Open Day del ${d.label}`}
+              style={{ textDecoration: 'underline', textUnderlineOffset: '4px' }}
+            >
+              {d.label}
+            </a>
           ))}
         </div>
         <Link to="/iscrizioni" className="btn-crimson" style={{ fontSize: '17px', padding: '16px 34px' }}>

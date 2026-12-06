@@ -106,6 +106,22 @@ export default function CooperativaMilano15Page() {
           >
             📄 Scarica lo Statuto della Cooperativa Milano 15
           </a>
+
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', marginTop: '20px' }}>
+            {[
+              { label: 'Bilancio', path: '/bilancio' },
+              { label: 'Bilancio sociale', path: '/bilancio-sociale' },
+            ].map((d) => (
+              <Link
+                key={d.path}
+                to={d.path}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', backgroundColor: '#001839', color: 'white', padding: '14px 36px', borderRadius: '24px', textDecoration: 'none', fontWeight: 600, fontSize: '15px' }}
+              >
+                📄 {d.label}
+                <span style={{ fontSize: '20px' }}>→</span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

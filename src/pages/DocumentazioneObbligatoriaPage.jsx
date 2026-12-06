@@ -29,7 +29,7 @@ export default function DocumentazioneObbligatoriaPage() {
         <div className="hero-content" style={{ maxWidth: '900px' }}>
           <p className="hero-eyebrow">Istituto G.B. Montini</p>
           <h1 style={{ fontSize: '52px' }}>
-            Documentazione Obbligatoria
+            <span style={{ backgroundColor: '#001839', color: 'white', padding: '12px 24px', display: 'inline-block' }}>Trasparenza</span>
           </h1>
         </div>
       </section>
@@ -128,6 +128,33 @@ export default function DocumentazioneObbligatoriaPage() {
               backgroundPosition: 'center',
               borderRadius: '20px'
             }}
+          ></div>
+        </div>
+      </section>
+
+      {/* Bilancio sociale Section */}
+      <section style={{ backgroundColor: 'white', padding: '120px 80px', minHeight: 'auto' }}>
+        <div style={{ maxWidth: '1400px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '80px', alignItems: 'center' }}>
+          <div>
+            <p style={{ fontSize: '14px', fontWeight: 600, color: '#0078bd', textTransform: 'uppercase', margin: '0 0 12px 0' }}>
+              Trasparenza
+            </p>
+            <h2 style={{ fontSize: '42px', fontWeight: 900, color: '#001839', margin: '0 0 20px 0', lineHeight: 1.2 }}>
+              Bilancio sociale 2025
+            </h2>
+            <p style={{ fontSize: '16px', color: '#333', lineHeight: 1.8, marginBottom: '30px' }}>
+              Il bilancio sociale della Milano 15 – Società Cooperativa Sociale, pubblicato ai sensi dell'art. 9, comma 2, del D.Lgs. 112/2017.
+            </p>
+            <Link
+              to="/bilancio-sociale"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', backgroundColor: '#001839', color: 'white', padding: '14px 36px', borderRadius: '6px', textDecoration: 'none', fontWeight: 600, fontSize: '15px', cursor: 'pointer' }}
+            >
+              Scopri di più
+              <span style={{ fontSize: '20px' }}>→</span>
+            </Link>
+          </div>
+          <div
+            style={{ height: '400px', backgroundImage: `url(/Cooperativa%20Milano%2015.png)`, backgroundSize: 'cover', backgroundPosition: 'center', borderRadius: '20px' }}
           ></div>
         </div>
       </section>

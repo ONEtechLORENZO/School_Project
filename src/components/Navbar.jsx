@@ -13,7 +13,7 @@ const navItems = [
     dropdown: [
       'Iscrizioni al Montini',
       'Contributi economici e fattuali delle famiglie',
-      'Regolamento istituto',
+      'Regolamenti',
       'Pagamenti, IBAN e info bancarie',
     ],
   },
@@ -25,7 +25,7 @@ const navItems = [
       'Intervista a Don Paolo Alliata',
       'Le parole del rettore',
       'Docenti',
-      'Centro culturale don Carlo Calori',
+      'Il fondatore',
     ],
   },
   {
@@ -49,7 +49,7 @@ const navItems = [
           { label: 'Cambridge Exam Center', path: '/cambridge-exam-center' }
         ]
       },
-      'Materiali scolastici',
+      'Materiali e libri di testo',
       {
         label: 'Certificazioni e sperimentazioni',
         submenu: [
@@ -72,6 +72,11 @@ const navItems = [
     ],
   },
   {
+    label: 'Centro culturale',
+    dropdown: null,
+    path: '/centro-culturale-don-carlo-calori',
+  },
+  {
     label: 'Comunicazioni',
     dropdown: [
       'Colloqui con i genitori',
@@ -79,14 +84,25 @@ const navItems = [
     ],
   },
   {
-    label: 'Documentazione obbligatoria',
+    label: 'Trasparenza',
     dropdown: [
-      'Documentazione obbligatoria',
+      'Trasparenza',
       'DL 73/2021 e sostegni bis',
       'Contributi pubblici',
-      'Bandi Europei',
+      'Bilancio sociale',
+      'Privacy e Cookie Policy',
     ],
-    path: '/documentazione-obbligatoria',
+    path: '/trasparenza',
+  },
+  {
+    label: 'Bandi e progetti',
+    dropdown: [
+      'Bandi e progetti',
+      'PN Scuola e competenze 2021-2027',
+      'Competenze STEM (D.M. 65/2023)',
+      'Riduzione dei divari',
+    ],
+    path: '/bandi-e-progetti',
   },
   {
     label: 'Cooperativa Milano 15',
@@ -95,6 +111,8 @@ const navItems = [
       'Visura cooperativa',
       'IBAN e pagamenti',
       'Regolamento soci e cooperativa',
+      'Bilancio',
+      'Bilancio sociale',
     ],
     path: '/cooperativa-milano-15',
   },
@@ -105,6 +123,40 @@ const navItems = [
   },
 ]
 
+// Where each plain (string) dropdown entry above links to.
+const labelPaths = {
+  'Iscrizioni al Montini': '/iscrizioni',
+  'Contributi economici e fattuali delle famiglie': '/contributi-economici',
+  'Regolamenti': '/regolamenti',
+  'Pagamenti, IBAN e info bancarie': '/pagamenti',
+  'Chi siamo': '/chi-siamo',
+  'Il Montini ieri e oggi': '/il-montini-ieri-e-oggi',
+  'Intervista a Don Paolo Alliata': '/intervista-don-paolo-alliata',
+  'Le parole del rettore': '/le-parole-del-rettore',
+  'Docenti': '/docenti',
+  'Il fondatore': '/il-fondatore',
+  'Materiali e libri di testo': '/materiali-e-libri-di-testo',
+  'Le nostre iniziative': '/le-nostre-iniziative',
+  'Supporto agli studenti': '/supporto-agli-studenti',
+  "L'estate del Montini": '/l-estate-del-montini',
+  'Colloqui con i genitori': '/colloqui-con-i-genitori',
+  'Calendario & Notizie': '/calendario',
+  'Trasparenza': '/trasparenza',
+  'DL 73/2021 e sostegni bis': '/dl-73-2021-e-sostegni-bis',
+  'Contributi pubblici': '/contributi-pubblici',
+  'Bandi e progetti': '/bandi-e-progetti',
+  'PN Scuola e competenze 2021-2027': '/bandi-e-progetti/pn-2021-2027',
+  'Competenze STEM (D.M. 65/2023)': '/bandi-e-progetti/competenze-stem',
+  'Riduzione dei divari': '/bandi-e-progetti/riduzione-dei-divari',
+  'Cooperativa Milano 15': '/cooperativa-milano-15',
+  'Visura cooperativa': '/visura-cooperativa',
+  'IBAN e pagamenti': '/iban-e-pagamenti',
+  'Regolamento soci e cooperativa': '/regolamento-cooperativa',
+  'Bilancio': '/bilancio',
+  'Bilancio sociale': '/bilancio-sociale',
+  'Privacy e Cookie Policy': '/privacy-e-cookie-policy',
+}
+
 // Flat, tap-friendly navigation used only on mobile (hamburger menu).
 const mobileNav = [
   { label: 'Home', path: '/' },
@@ -113,7 +165,7 @@ const mobileNav = [
     children: [
       { label: 'Iscrizioni al Montini', path: '/iscrizioni' },
       { label: 'Contributi economici', path: '/contributi-economici' },
-      { label: 'Regolamento istituto', path: '/regolamento' },
+      { label: 'Regolamenti', path: '/regolamenti' },
       { label: 'Pagamenti, IBAN e info bancarie', path: '/pagamenti' },
     ],
   },
@@ -125,7 +177,7 @@ const mobileNav = [
       { label: 'Intervista a Don Paolo Alliata', path: '/intervista-don-paolo-alliata' },
       { label: 'Le parole del rettore', path: '/le-parole-del-rettore' },
       { label: 'Docenti', path: '/docenti' },
-      { label: 'Centro culturale don Carlo Calori', path: '/centro-culturale-don-carlo-calori' },
+      { label: 'Il fondatore', path: '/il-fondatore' },
     ],
   },
   {
@@ -139,13 +191,14 @@ const mobileNav = [
       { label: 'Perché il Linguistico economico giuridico', path: '/perche-il-linguistico' },
       { label: 'Viaggio Studio – Linguistico', path: '/viaggi-studio-linguistico' },
       { label: 'Cambridge Exam Center', path: '/cambridge-exam-center' },
-      { label: 'Materiali scolastici', path: '/materiali-scolastici' },
+      { label: 'Materiali e libri di testo', path: '/materiali-e-libri-di-testo' },
       { label: 'Certificazioni e sperimentazioni', path: '/certificazioni-e-sperimentazioni' },
       { label: 'Le nostre iniziative', path: '/le-nostre-iniziative' },
       { label: 'Supporto agli studenti', path: '/supporto-agli-studenti' },
       { label: "L'estate del Montini", path: '/l-estate-del-montini' },
     ],
   },
+  { label: 'Centro culturale', path: '/centro-culturale-don-carlo-calori' },
   {
     label: 'Comunicazioni',
     children: [
@@ -154,12 +207,22 @@ const mobileNav = [
     ],
   },
   {
-    label: 'Documentazione obbligatoria',
+    label: 'Trasparenza',
     children: [
-      { label: 'Documentazione obbligatoria', path: '/documentazione-obbligatoria' },
+      { label: 'Trasparenza', path: '/trasparenza' },
       { label: 'DL 73/2021 e sostegni bis', path: '/dl-73-2021-e-sostegni-bis' },
       { label: 'Contributi pubblici', path: '/contributi-pubblici' },
-      { label: 'Bandi Europei', path: '/bandi-europei' },
+      { label: 'Bilancio sociale', path: '/bilancio-sociale' },
+      { label: 'Privacy e Cookie Policy', path: '/privacy-e-cookie-policy' },
+    ],
+  },
+  {
+    label: 'Bandi e progetti',
+    children: [
+      { label: 'Bandi e progetti', path: '/bandi-e-progetti' },
+      { label: 'PN Scuola e competenze 2021-2027', path: '/bandi-e-progetti/pn-2021-2027' },
+      { label: 'Competenze STEM (D.M. 65/2023)', path: '/bandi-e-progetti/competenze-stem' },
+      { label: 'Riduzione dei divari', path: '/bandi-e-progetti/riduzione-dei-divari' },
     ],
   },
   {
@@ -169,6 +232,8 @@ const mobileNav = [
       { label: 'Visura cooperativa', path: '/visura-cooperativa' },
       { label: 'IBAN e pagamenti', path: '/iban-e-pagamenti' },
       { label: 'Regolamento soci e cooperativa', path: '/regolamento-cooperativa' },
+      { label: 'Bilancio', path: '/bilancio' },
+      { label: 'Bilancio sociale', path: '/bilancio-sociale' },
     ],
   },
   { label: 'Contattaci', path: '/contattaci' },
@@ -425,58 +490,8 @@ export default function Navbar() {
                         )}
                       </div>
                     ) : (
-                      label === 'Documentazione obbligatoria'
-                        ? <Link key={label} to="/documentazione-obbligatoria">{label}</Link>
-                        : label === 'Chi siamo'
-                        ? <Link key={label} to="/chi-siamo">{label}</Link>
-                        : label === 'Iscrizioni al Montini'
-                        ? <Link key={label} to="/iscrizioni">{label}</Link>
-                        : label === 'Contributi economici e fattuali delle famiglie'
-                        ? <Link key={label} to="/contributi-economici">{label}</Link>
-                        : label === 'Regolamento istituto'
-                        ? <Link key={label} to="/regolamento">{label}</Link>
-                        : label === 'Pagamenti, IBAN e info bancarie'
-                        ? <Link key={label} to="/pagamenti">{label}</Link>
-                        : label === 'Il Montini ieri e oggi'
-                        ? <Link key={label} to="/il-montini-ieri-e-oggi">{label}</Link>
-                        : label === 'Intervista a Don Paolo Alliata'
-                        ? <Link key={label} to="/intervista-don-paolo-alliata">{label}</Link>
-                        : label === 'Le parole del rettore'
-                        ? <Link key={label} to="/le-parole-del-rettore">{label}</Link>
-                        : label === 'Docenti'
-                        ? <Link key={label} to="/docenti">{label}</Link>
-                        : label === 'Liceo Linguistico Economico Giuridico'
-                        ? <Link key={label} to="/linguistico-economico-giuridico">{label}</Link>
-                        : label === 'Materiali scolastici'
-                        ? <Link key={label} to="/materiali-scolastici">{label}</Link>
-                        : label === 'Certificazioni e sperimentazioni'
-                        ? <Link key={label} to="/certificazioni-e-sperimentazioni">{label}</Link>
-                        : label === 'Le nostre iniziative'
-                        ? <Link key={label} to="/le-nostre-iniziative">{label}</Link>
-                        : label === 'Supporto agli studenti'
-                        ? <Link key={label} to="/supporto-agli-studenti">{label}</Link>
-                        : label === "L'estate del Montini"
-                        ? <Link key={label} to="/l-estate-del-montini">{label}</Link>
-                        : label === 'Colloqui con i genitori'
-                        ? <Link key={label} to="/colloqui-con-i-genitori">{label}</Link>
-                        : label === 'Calendario & Notizie'
-                        ? <Link key={label} to="/calendario">{label}</Link>
-                        : label === 'DL 73/2021 e sostegni bis'
-                        ? <Link key={label} to="/dl-73-2021-e-sostegni-bis">{label}</Link>
-                        : label === 'Contributi pubblici'
-                        ? <Link key={label} to="/contributi-pubblici">{label}</Link>
-                        : label === 'Bandi Europei'
-                        ? <Link key={label} to="/bandi-europei">{label}</Link>
-                        : label === 'Visura cooperativa'
-                        ? <Link key={label} to="/visura-cooperativa">{label}</Link>
-                        : label === 'IBAN e pagamenti'
-                        ? <Link key={label} to="/iban-e-pagamenti">{label}</Link>
-                        : label === 'Cooperativa Milano 15'
-                        ? <Link key={label} to="/cooperativa-milano-15">{label}</Link>
-                        : label === 'Regolamento soci e cooperativa'
-                        ? <Link key={label} to="/regolamento-cooperativa">{label}</Link>
-                        : label === 'Centro culturale don Carlo Calori'
-                        ? <Link key={label} to="/centro-culturale-don-carlo-calori">{label}</Link>
+                      labelPaths[label]
+                        ? <Link key={label} to={labelPaths[label]}>{label}</Link>
                         : <a key={label} href="#">{label}</a>
                     )
                   })}

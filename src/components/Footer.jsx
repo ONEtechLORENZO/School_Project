@@ -20,18 +20,21 @@ export default function Footer() {
           <ul className="footer-links">
             <li><Link to="/linguistico-economico-giuridico">Linguistico economico giuridico</Link></li>
             <li><Link to="/liceo-classico-montini">Liceo Classico</Link></li>
-            <li><Link to="/materiali-scolastici">Materiali scolastici</Link></li>
+            <li><Link to="/materiali-e-libri-di-testo">Materiali e libri di testo</Link></li>
             <li><Link to="/certificazioni-e-sperimentazioni">Certificazioni e sperimentazioni</Link></li>
           </ul>
         </div>
 
         {/* Col 3 – Documentazione */}
         <div className="footer-col">
-          <h4 className="footer-col-title"><Link to="/documentazione-obbligatoria">Documentazione obbligatoria</Link></h4>
+          <h4 className="footer-col-title"><Link to="/trasparenza">Trasparenza</Link></h4>
           <ul className="footer-links">
             <li><Link to="/dl-73-2021-e-sostegni-bis">DL 73/2021 e sostegni bis</Link></li>
             <li><Link to="/contributi-pubblici">Contributi pubblici</Link></li>
-            <li><Link to="/bandi-europei">Bandi europei</Link></li>
+            <li><Link to="/bilancio-sociale">Bilancio sociale</Link></li>
+            <li><Link to="/privacy-e-cookie-policy">Privacy e Cookie Policy</Link></li>
+            <li><Link to="/bandi-e-progetti">Bandi e progetti</Link></li>
+            <li><Link to="/centro-culturale-don-carlo-calori">Centro culturale</Link></li>
           </ul>
         </div>
 
@@ -59,7 +62,7 @@ export default function Footer() {
         <div className="footer-bottom-links">
           <a href="#">Security</a>
           <span>|</span>
-          <a href="#">Privacy &amp; Cookie Policy</a>
+          <Link to="/privacy-e-cookie-policy">Privacy &amp; Cookie Policy</Link>
           <span>|</span>
           <a href="#">Terms of Service</a>
         </div>

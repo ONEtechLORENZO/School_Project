@@ -22,7 +22,7 @@ const navigationItems = [
   },
   {
     id: 'materiali',
-    label: 'Materiali scolastici',
+    label: 'Materiali e libri di testo',
     items: [
       { label: 'Libri di testo', path: '/materiali-scolastici' },
       { label: 'Fornitori', path: '/fornitori' }

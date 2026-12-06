@@ -13,7 +13,6 @@ export default function ContributiPubbliciPage() {
 
   const documents = [
     { title: 'Sintesi aiuti Pubblica Amministrazione', link: '/', isHome: true },
-    { title: 'Bilancio Cooperativa Milano 15', link: 'https://drive.google.com/file/d/1B_AMhMkgpPxQcfqwbdJBx9ex7iCSyucs/view?usp=sharing' },
     { title: 'Contributi pubblici Montini  2019 2022', link: 'https://www.istitutomontini.it/wp-content/uploads/2026/03/Contributi-MILANO-15-enti-PA-2019-2025.xlsx', download: true }
   ]
 

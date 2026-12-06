@@ -12,7 +12,74 @@ export default function CalendarioPage() {
     window.scrollTo(0, 0)
   }, [])
 
+  // `when` = full date line; `details` = optional timed items; `link` optional.
   const events = [
+    {
+      date: 'Dic',
+      day: '1',
+      when: 'Martedì 1 dicembre',
+      title: 'Consigli di classe di metà periodo',
+      details: [
+        '14.30 V classico A',
+        '15.45 Incontro con i rappresentanti dei genitori e degli studenti',
+        '16.00 V classico B',
+        '17.15 Incontro con i rappresentanti dei genitori e degli studenti',
+      ],
+    },
+    {
+      date: 'Dic',
+      day: '2',
+      when: 'Mercoledì 2 dicembre',
+      title: 'Consigli di classe di metà periodo',
+      details: [
+        '14.30 V linguistico',
+        '15.45 Incontro con i rappresentanti dei genitori e degli studenti',
+      ],
+    },
+    {
+      date: 'Dic',
+      day: '2–3',
+      when: 'Mercoledì 2 e giovedì 3 dicembre',
+      title: 'Scuola fuori per le I classi',
+    },
+    {
+      date: 'Dic',
+      day: '7–8',
+      when: 'Lunedì 7 – martedì 8 dicembre',
+      title: 'Vacanza',
+    },
+    {
+      date: 'Dic',
+      day: '12',
+      when: 'Sabato 12 dicembre',
+      title: 'Fine dei colloqui con i genitori',
+    },
+    {
+      date: 'Dic',
+      day: '19',
+      when: 'Sabato 19 dicembre',
+      title: 'Open lesson, incontro con Don Paolo Alliata e Santa Messa di Natale',
+      details: [
+        '8.00 Open lesson',
+        '9.30 Incontro di Don Paolo Alliata coi genitori in San Francesco di Sales',
+        '11.00 Santa Messa di Natale',
+      ],
+    },
+    {
+      date: 'Dic',
+      day: '21',
+      when: 'Lunedì 21 dicembre – mercoledì 6 gennaio',
+      title: 'Vacanze di Natale',
+    },
+    {
+      date: 'Gen',
+      day: '9',
+      when: 'Sabato 9 gennaio, dalle 10.00 alle 12.00 circa',
+      title: 'Open Day',
+      details: ['Istituto Montini, Corso di Porta Romana 105. Iscrizione obbligatoria tramite il modulo.'],
+      link: 'https://docs.google.com/forms/d/e/1FAIpQLSe0lfGdvyu3sh5iOHxQ_UswKFEjBK-2S7-H80Ku-F7iUpC6LA/viewform',
+      linkLabel: 'Prenota il tuo posto',
+    },
     {
       date: 'Lug',
       day: '26',
@@ -100,13 +167,20 @@ export default function CalendarioPage() {
                       <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00-.293.707l-.001.003a1 1 0 101.414 1.414L10.414 9.5a1 1 0 00.293-.707V6z" clipRule="evenodd" />
                     </svg>
                     <span style={{ fontSize: '14px', color: '#666', fontWeight: 600 }}>
-                      {event.allDay ? 'Tutto il giorno' : event.time}
+                      {event.when || (event.allDay ? 'Tutto il giorno' : event.time)}
                     </span>
                   </div>
-                  <h3 style={{ fontSize: '24px', fontWeight: 900, color: '#001839', margin: '0 0 16px 0' }}>
+                  <h3 style={{ fontSize: '24px', fontWeight: 900, color: '#001839', margin: event.details || event.link ? '0 0 16px 0' : 0 }}>
                     {event.title}
                   </h3>
-                  <a
+                  {event.details && (
+                    <ul style={{ listStyle: 'none', padding: 0, margin: event.link ? '0 0 16px 0' : 0, display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                      {event.details.map((d, i) => (
+                        <li key={i} style={{ fontSize: '15px', color: '#333', lineHeight: 1.6 }}>{d}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {event.link && <a
                     href={event.link}
                     style={{
                       display: 'inline-flex',
@@ -119,9 +193,9 @@ export default function CalendarioPage() {
                       cursor: 'pointer'
                     }}
                   >
-                    Scopri di più
+                    {event.linkLabel || 'Scopri di più'}
                     <span style={{ fontSize: '18px' }}>→</span>
-                  </a>
+                  </a>}
                 </div>
               </div>
             ))}

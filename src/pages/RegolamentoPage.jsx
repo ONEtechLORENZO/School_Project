@@ -29,13 +29,12 @@ export default function RegolamentoPage() {
         <div className="hero-content">
           <p className="hero-eyebrow">Istituto G.B. Montini</p>
           <h1>
-            <span>Regolamento</span><br />
-            di Istituto
+            <span>Regolamenti</span>
           </h1>
         </div>
       </section>
-      <RegolamentoContent />
       <DocumentiSection />
+      <RegolamentoContent />
       <CinqueMilleBlock />
       <ContributiBlock />
       <VideoTour />
