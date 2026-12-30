@@ -41,7 +41,7 @@ const navigationItems = [
       },
       { label: 'Eccellenza e sperimentazioni', path: '/eccellenza-e-sperimentazioni' },
       { label: 'Formazione scuola/lavoro', path: '/formazione-scuola-lavoro' },
-      { label: 'Progetto CONI/Miur', path: '/progetto-coni-miur' }
+      { label: 'Progetto CONI/MIM', path: '/progetto-coni-mim' }
     ]
   },
   {

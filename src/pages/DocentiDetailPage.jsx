@@ -6,6 +6,33 @@ import ScrollTop from '../components/ScrollTop'
 import VideoTour from '../components/VideoTour'
 
 const docentiData = {
+  'gianotti-patrizia': {
+    name: 'Gianotti Patrizia',
+    image: '/Gianotti-768x768.jpg',
+    bio: [
+      "Frequento il Liceo classico G.B. Montini e rimango affascinata sia dalla proposta educativa offerta da un uomo e sacerdote di rara cultura e lungimiranza, don Carlo Calori, fondatore nel 1976 dell’Istituto Superiore Milanese di Educazione e Cultura Cattolica e nel 1977 del Liceo Classico Giovanni Battista Montini, sia dalla scoperta della complessità e bellezza del mondo classico, l’amore per il quale mi accompagnerà negli anni a venire, così come l’esempio della passione profusa dai miei insegnanti per la trasmissione del sapere.",
+      "Ottenuto il diploma di maturità, mi iscrivo all’Università degli Studi di Milano e frequento la Facoltà di Lettere Classiche, conseguendo la Laurea Magistrale con una tesi in Letteratura Greca, di cui è relatore il professor Dario Del Corno, dal titolo “Le Metamorfosi di Antonino Liberale”.",
+      "Nel frattempo coltivo il mio sogno di poter finalmente dedicarmi anch’io all’educazione ed alla formazione culturale ed umana dei giovani, trasmettendo loro quelle conoscenze e quei valori che mi sono stati donati e che mi sento in dovere di condividere.",
+      "Ottengo l’abilitazione all’insegnamento e, dopo una supplenza presso l’Istituto Maria Ausiliatrice di via Bonvesin de la Riva come Docente di italiano, storia e geografia presso la Scuola Secondaria di Primo Grado, vengo chiamata da don Carlo all’Istituto G.B. Montini con l’incarico di Docente di italiano, latino, greco, storia e geografia per il biennio della Scuola Secondaria di Secondo Grado.",
+      "Credo fermamente nella validità del progetto educativo di questa scuola, sono profondamente grata per tutte le opportunità che mi sono state offerte e poiché – come ha affermato il Cardinal Angelo Scola – “Nella gratitudine la memoria trova una potente alleata. Difficilmente, infatti, perdiamo le cose di cui siamo veramente grati”, scelgo di non accettare la nomina in ruolo presso la scuola statale e sposo la causa del Montini. Qui attualmente insegno come Docente di lingua e letteratura latina e greca per il triennio della Scuola Secondaria di Secondo Grado, portando impresse nella mente e nel cuore le parole del nostro fondatore: “Dobbiamo educare i nostri ragazzi al senso critico e alla libertà; ma per arrivare alla libertà, occorre avere il coraggio dell’onestà e del sacrificio. Dobbiamo educarli a queste cose!”",
+    ]
+  },
+  'emide-federica': {
+    name: 'Emide Federica',
+    image: '/Emide.jpg',
+    bio: [
+      "Dopo aver conseguito la maturità classica presso il liceo Montini, decido di intraprendere lo studio universitario di quelle lingue antiche che ho imparato a conoscere e amare fra i banchi di scuola.",
+      "Inizia così il mio percorso accademico che culminerà con due lauree con lode in Lettere Antiche presso l’università degli studi di Pavia e in Scienze dell’Antichità presso l’università Cattolica del Sacro Cuore di Milano. A questo si aggiunge anche l’abilitazione all’insegnamento di materie letterarie presso le scuole secondarie di secondo grado nel mese di novembre 2025.",
+      "Negli anni della mia formazione ho coltivato una passione totalizzante per le lingue antiche e per le loro letterature, al punto che subito dopo la laurea magistrale ho deciso di intraprendere la strada dell’insegnamento per accompagnare le future generazioni nella complessità e nella bellezza di queste discipline, che non sono altro che le nostre profonde radici identitarie.",
+    ]
+  },
+  'manenti-diego': {
+    name: 'Manenti Diego',
+    image: '/Manenti.jpeg',
+    bio: [
+      "Dopo la maturità scientifica, mi laureo nel 2000 in Ingegneria delle Telecomunicazioni al Politecnico di Milano e, terminato il servizio civile con Caritas Ambrosiana, inizio il mio percorso professionale in azienda. Mi occupo del design e dei servizi di rete telefoniche private e pubbliche in tecnologia VoIP in qualità di Solution Engineer per società private di medie e grandi dimensioni, finché vinco un concorso per l’Università degli Studi di Milano ed entro nella Direzione ICT di Ateneo, assumendo la responsabilità dell’ufficio servizi di comunicazione voce e video. Al giro di boa dei primi vent’anni di azienda, avverto forte il richiamo di una piccola esperienza che avevo fatto appena dopo la laurea, quando insegnai matematica in un liceo saronnese in attesa del primo impiego. Ho pensato così di rimettermi in gioco in un contesto dove contassero le relazioni più delle mansioni e dove portare ai più giovani l’esperienza maturata nel tempo. Dal 2022 ho così scoperto grazie al Montini una seconda vita professionale, cui forse per troppo tempo non avevo lasciato spazio. Sono sposato con Marta e ho due bimbi, Pietro e Ester. Amo leggere e camminare, ritagliarmi spazi di silenzio e coltivare relazioni sincere.",
+    ]
+  },
   'pelullo-andreina': {
     name: 'Pelullo Andreina',
     image: '/Pelullo.jpeg',
@@ -177,9 +204,10 @@ export default function DocentiDetailPage() {
         <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
           {/* Top Section: Image + Name. Teachers without a portrait show the
               name alone rather than someone else's photo. */}
-          <div style={{ display: 'flex', alignItems: 'flex-start', gap: docente.image ? '80px' : '0', marginBottom: '60px' }}>
+          <div className="docente-head" style={{ display: 'flex', alignItems: 'flex-start', gap: docente.image ? '80px' : '0', marginBottom: '60px' }}>
             {docente.image && (
               <div
+                className="docente-photo"
                 style={{
                   width: '220px',
                   height: '220px',
@@ -194,7 +222,7 @@ export default function DocentiDetailPage() {
             )}
 
             {/* Name */}
-            <h1 style={{ fontSize: '72px', fontWeight: 900, color: 'white', margin: 0, lineHeight: 1.2, paddingTop: docente.image ? '60px' : '0' }}>
+            <h1 className="docente-name" style={{ fontSize: '72px', fontWeight: 900, color: 'white', margin: 0, lineHeight: 1.2, paddingTop: docente.image ? '60px' : '0' }}>
               {docente.name}
             </h1>
           </div>

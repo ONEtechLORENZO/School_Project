@@ -58,13 +58,9 @@ export default function Footer() {
       </div>
 
       <div className="footer-bottom">
-        <span>© 2016-2026 Istituto G.B. Montini. All rights reserved</span>
+        <span>© 2016-2026 Istituto G.B. Montini. Tutti i diritti riservati.</span>
         <div className="footer-bottom-links">
-          <a href="#">Security</a>
-          <span>|</span>
           <Link to="/privacy-e-cookie-policy">Privacy &amp; Cookie Policy</Link>
-          <span>|</span>
-          <a href="#">Terms of Service</a>
         </div>
       </div>
     </footer>

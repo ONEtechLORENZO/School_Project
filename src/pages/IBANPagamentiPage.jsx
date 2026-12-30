@@ -86,8 +86,12 @@ export default function IBANPagamentiPage() {
               <p style={{ fontSize: '14px', color: '#666', margin: '0 0 12px 0' }}>
                 Coordinate bancarie della Cooperativa Milano 15:
               </p>
-              <p style={{ fontSize: '18px', fontWeight: 900, color: '#001839', margin: '0', wordBreak: 'break-all' }}>
-                BANCA INTESA SAN PAOLO - IBAN IT45D0306909606100000193456
+              {/* Bank name and IBAN on separate lines, so the IBAN never splits in the middle of a word */}
+              <p style={{ fontSize: '16px', fontWeight: 700, color: '#001839', margin: '0 0 6px 0' }}>
+                BANCA INTESA SAN PAOLO
+              </p>
+              <p className="iban-code" style={{ fontSize: '18px', fontWeight: 900, color: '#001839', margin: '0', letterSpacing: '0.5px', overflowWrap: 'anywhere' }}>
+                IBAN IT45D0306909606100000193456
               </p>
             </div>
 

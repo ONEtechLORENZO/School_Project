@@ -6,7 +6,9 @@ export default function PN2127Page() {
       eyebrow="Bandi e progetti"
       highlight="PN 2021-2027"
       title="Scuola e competenze"
-      heroImage="/Bandi%20Europei.png"
+      heroImage="/hero-pn-2021-2027.jpg"
+      split
+      introTitle="PN Scuola e competenze 2021-2027"
       intro={[
         'In questa pagina sono pubblicati i materiali relativi al progetto realizzato dall\'Istituto G.B. Montini nell\'ambito del Programma Nazionale "Scuola e competenze" 2021-2027.',
       ]}

@@ -107,8 +107,34 @@ a { text-decoration: none; }
 .cc-contact i { color: #34b8fe; width: 16px; text-align: center; }
 .cc-contact:hover { color: white; }
 .cc-card { min-width: 0; }
+.cc-intro { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 64px; align-items: center; margin: 0 0 72px; }
+/* Faded Montini logo behind the intro text. grayscale+invert turns the white disc black,
+   and screen blending drops the black, so only the logo's lines show, very faintly. */
+.cc-intro-text { position: relative; isolation: isolate; }
+.cc-intro-text::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  width: 520px; height: 520px; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  background: url('./assets/school-logo.png') no-repeat center / contain;
+  filter: grayscale(1) invert(1); mix-blend-mode: screen; opacity: 0.08;
+}
+.cc-poster { position: relative; display: block; margin: 40px 30px; }
+.cc-poster img { position: relative; z-index: 1; display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
+/* Two white diagonal stripes at the top-left and bottom-right corners */
+/* Drawn as an SVG shape (not a slanted gradient) so the edges stay smooth */
+.cc-poster::before, .cc-poster::after {
+  content: ''; position: absolute; width: 100px; height: 130px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M69 0h9L9 130H0zM91 0h9L31 130h-9z'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+}
+.cc-poster::before { top: -28px; left: -44px; }
+.cc-poster::after { bottom: -28px; right: -44px; }
 @media (max-width: 768px) {
   .cc-wrap { padding-left: 0 !important; padding-right: 0 !important; }
+  .cc-intro { grid-template-columns: 1fr; gap: 24px; margin-bottom: 48px; }
+  .cc-intro-text::before { width: 320px; height: 320px; }
+  .cc-poster { margin: 24px 14px; }
+  .cc-poster::before, .cc-poster::after { width: 67px; height: 80px; }
+  .cc-poster::before { left: -31px; }
+  .cc-poster::after { right: -31px; }
   .cc-card { padding: 28px 20px !important; }
   /* keep the three packages side by side, compact */
   .cc-packages[style] { grid-template-columns: repeat(3, 1fr) !important; gap: 8px !important; }
@@ -251,6 +277,68 @@ a { text-decoration: none; }
   padding: 100px 80px;
 }
 .hero-content { max-width: 780px; }
+
+/* ── HOMEPAGE CAROUSEL ── */
+.hero.hero-carousel {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  display: block;
+}
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 100px 120px;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .8s ease, visibility .8s;
+}
+.hero-slide.is-active { opacity: 1; visibility: visible; }
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.5);
+  background: rgba(0,0,0,0.25);
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 2;
+  transition: background .2s;
+}
+.hero-arrow:hover, .hero-arrow:focus-visible { background: rgba(0,0,0,0.55); }
+.hero-arrow-prev { left: 28px; }
+.hero-arrow-next { right: 28px; }
+.hero-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 32px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 2;
+}
+.hero-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid white;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+.hero-dot.is-active { background: white; transform: scale(1.15); }
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide { transition: none; }
+}
 
 /* Open Day content rendered directly over the hero image. */
 .hero-openday-h1 { text-transform: uppercase; }
@@ -759,7 +847,7 @@ a { text-decoration: none; }
   margin-bottom: 4px;
   letter-spacing: -2px;
 }
-.cinquemille-accent { color: var(--crimson); }
+.cinquemille-accent { color: #34b8fe; }
 .cinquemille-sub {
   font-size: 22px;
   font-weight: 600;
@@ -1686,7 +1774,7 @@ a { text-decoration: none; }
 }
 .iscrizioni-pagamenti-list.white-text { color: rgba(255, 255, 255, 0.85); }
 /* Trailing note sits below the payment list. */
-.iscrizioni-desc-note { margin: 24px 0 0 0; }
+.iscrizioni-desc-note { margin: 24px 0 0 0; text-align: left; } /* not justified: the long email would stretch the words apart */
 
 /* --- Enrolment call to action (right-hand column) --- */
 .iscrizioni-cta {
@@ -1694,11 +1782,13 @@ a { text-decoration: none; }
   flex-direction: column;
   align-items: flex-start;
   gap: 26px;
-  padding-top: 150px;
-  /* Horizontal position of the block inside its column. The block is only as
-     wide as its button, so this margin is what actually positions it:
-     larger = further right, smaller = further left. */
-  margin-left: 340px;
+}
+/* Desktop: the call to action sits in the middle of the right half of its block,
+   centred both ways, instead of at a fixed offset. */
+@media (min-width: 769px) {
+  .iscrizioni-section { align-items: stretch; }
+  .iscrizioni-section > .iscrizioni-right { justify-content: center; align-items: center; }
+  .iscrizioni-cta { align-items: flex-start; text-align: left; } /* block centred, its heading and button left-aligned */
 }
 .iscrizioni-cta-title {
   font-size: 38px;
@@ -1723,7 +1813,7 @@ a { text-decoration: none; }
 .bg-navy .iscrizioni-cta-btn { background: var(--crimson); }
 
 @media (max-width: 768px) {
-  .iscrizioni-cta { padding-top: 8px; margin-left: 0; }
+  .iscrizioni-cta { padding-top: 8px; }
   .iscrizioni-cta-title { font-size: 28px; }
 }
 
@@ -2508,11 +2598,14 @@ a { text-decoration: none; }
   color: var(--text);
 }
 .pagamenti-info-highlight {
-  background: rgba(139,10,42,0.08);
-  padding: 20px;
-  border-left: 4px solid var(--crimson);
-  border-radius: 4px;
+  /* Bank details box: the site's theme blue, white text */
+  background: var(--navy);
+  color: #fff;
+  padding: 20px 24px;
+  border-radius: 6px;
 }
+.pagamenti-info-content p.pagamenti-info-highlight,
+.pagamenti-info-content .pagamenti-info-highlight strong { color: #fff; } /* beats the dark body-text colour of this block */
 
 /* ── CONTATTACI BLOCKS ── */
 .contattaci-info-block {
@@ -2523,7 +2616,7 @@ a { text-decoration: none; }
   font-size: 28px;
   font-weight: 900;
   color: #001839;
-  text-transform: capitalize;
+  text-transform: none;
   margin: 0 auto 120px auto;
   letter-spacing: 0.5px;
   text-align: center;
@@ -2619,6 +2712,10 @@ a { text-decoration: none; }
   margin: 0;
   font-weight: 600;
 }
+.contattaci-social a { color: inherit; text-decoration: none; }
+.contattaci-social a:hover { text-decoration: underline; }
+.contattaci-social + .contattaci-social { margin-top: 6px; }
+.contattaci-value + .contattaci-label { margin-top: 10px; }
 .contattaci-form-container {
   display: flex;
   flex-direction: column;
@@ -3484,29 +3581,32 @@ img { max-width: 100%; }
   .form-button { min-height: 48px; padding: 12px 40px !important; }
 
   /* --- Floating action buttons: tight, uniform, icon-only stack --- */
+  /* Phones only: small round buttons (38px) tucked into the corner so they cover less text */
   .fab-search {
-    bottom: calc(128px + env(safe-area-inset-bottom, 0px)) !important;
-    right: 16px !important;
-    width: 46px !important;
-    height: 46px !important;
+    bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 12px !important;
+    width: 38px !important;
+    height: 38px !important;
+    font-size: 14px !important;
     z-index: 900 !important;
   }
   .fab-contact {
-    bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
-    right: 16px !important;
-    width: 46px !important;
-    height: 46px !important;
+    bottom: calc(58px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 12px !important;
+    width: 38px !important;
+    height: 38px !important;
     padding: 0 !important;
     border-radius: 50% !important;
     z-index: 900 !important;
   }
   .fab-contact-label { display: none; }
-  .fab-contact i { font-size: 17px; }
+  .fab-contact i { font-size: 14px; }
   .scroll-top {
-    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    right: 16px;
-    width: 46px;
-    height: 46px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 12px !important;
+    width: 38px !important;
+    height: 38px !important;
+    font-size: 14px !important;
     z-index: 900;
   }
 
@@ -3588,6 +3688,9 @@ img { max-width: 100%; }
 
   /* --- Hero --- */
   .hero { min-height: 58vh; padding: 60px 20px !important; }
+  .hero.hero-carousel { padding: 0 !important; min-height: 70vh; }
+  .hero-slide { padding: 60px 24px 80px; }
+  .hero-arrow { display: none; }
   .hero-content { max-width: 100% !important; }
   .hero h1 { font-size: clamp(28px, 8vw, 42px) !important; white-space: normal !important; }
   .hero h1 span { display: inline-block; }
@@ -3804,3 +3907,223 @@ img { max-width: 100%; }
 @media (max-width: 768px) {
   .page-watermark { display: none; }
 }
+
+
+/* ==========================================================================
+   INTERACTIVITY (all screen sizes)
+   ========================================================================== */
+
+/* Scroll reveal (see components/ScrollReveal.jsx). Uses the separate `translate`
+   property and a from-only animation, so it never overrides an element's own
+   transform, opacity or transitions once it has played. */
+.reveal:not(.reveal-in) { opacity: 0; }
+.reveal-in { animation: reveal-up .7s cubic-bezier(.22,.61,.36,1) var(--reveal-delay, 0ms) backwards; }
+@keyframes reveal-up {
+  from { opacity: 0; translate: 0 28px; }
+}
+
+/* Smooth in-page scrolling and a visible keyboard focus ring */
+html { scroll-behavior: smooth; }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid #34b8fe;
+  outline-offset: 3px;
+}
+
+/* Lift on hover for card-like links (mouse/trackpad only) */
+@media (hover: hover) {
+  .notizie-card { transition: background .2s, transform .25s ease, box-shadow .25s ease; }
+  .notizie-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0,24,57,0.25); }
+}
+
+/* Press feedback on touch screens: buttons and cards dip slightly when tapped */
+@media (hover: none) {
+  a, button { -webkit-tap-highlight-color: transparent; }
+  .notizie-card, .cc-card, .cc-cta, .chi-siamo-btn, .hero-btn,
+  [class*="btn"], [class*="-cta"], .mnav-item > a, .mnav-item > button, .mnav-sub a {
+    transition: transform .15s ease, background-color .15s ease;
+  }
+  .notizie-card:active, .cc-cta:active, .chi-siamo-btn:active, .hero-btn:active,
+  [class*="btn"]:active, [class*="-cta"]:active { transform: scale(0.97); }
+  .mnav-item > a:active, .mnav-item > button:active, .mnav-sub a:active { background-color: rgba(52,184,254,0.12); }
+}
+
+/* Mobile menu: slide down instead of popping in; submenus fade in */
+@keyframes mnav-in { from { opacity: 0; transform: translateY(-12px); } }
+@keyframes mnav-sub-in { from { opacity: 0; transform: translateY(-6px); } }
+.topbar-mobile-menu { animation: mnav-in .25s ease; }
+.mnav-sub { animation: mnav-sub-in .2s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal:not(.reveal-in) { opacity: 1; }
+  .reveal-in, .topbar-mobile-menu, .mnav-sub { animation: none; }
+}
+
+/* ==========================================================================
+   MOBILE POLISH (≤ 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* Homepage "Notizie in evidenza": full-width cards instead of a narrow column */
+  .notizie { padding: 44px 20px 52px; }
+  .notizie-title { font-size: 28px !important; margin-bottom: 24px; }
+  .notizie-grid { gap: 16px !important; }
+  .notizie-card { padding: 28px 24px; min-height: 0; border-radius: 16px; }
+  .notizie-card-title { font-size: 26px !important; margin-bottom: 22px; }
+  .notizie-arrow-icon { font-size: 28px; }
+  .notizie-card-bottom { gap: 14px; }
+  .notizie-sub-upper { font-size: 12px; letter-spacing: 1px; }
+
+  /* Footer bottom bar: stacked and centred instead of a squeezed row */
+  .footer-bottom { flex-direction: column; gap: 10px; padding: 20px 24px 28px; text-align: center; }
+
+  /* Chi siamo: the phone number is now a tappable link */
+  .chi-siamo-contact { text-decoration: none; }
+}
+
+
+/* ==========================================================================
+   MOBILE: SITE-WIDE FIXES FROM THE PAGE-BY-PAGE REVIEW (≤ 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* Hero titles with a highlighted first word: let the highlight wrap line by line
+     instead of a rigid box with the rest of the title floating beside it */
+  .hero h1 span[style*="background-color"] {
+    display: inline !important;
+    padding: 2px 10px !important;
+    margin-right: 0 !important;
+    line-height: 1.55;
+    -webkit-box-decoration-break: clone;
+            box-decoration-break: clone;
+  }
+  /* Hero titles split over two h1 elements: no gap between them */
+  .hero h1:has(+ h1) { margin-bottom: 0 !important; }
+
+  /* Inner wrappers that add another 60px each side inside already-padded sections */
+  [style*="padding-left: 60px"] { padding-left: 0 !important; }
+  [style*="padding-right: 60px"] { padding-right: 0 !important; }
+
+  /* Class-based sections that kept desktop side padding on phones */
+  .cta-strip-outer, .quotes-cards-section, .testimonials, .documenti-section,
+  .pagamenti-info-block, .ascolta-audio-section,
+  .regolamento-content-white, .regolamento-content-navy, .regolamento-capitolo-section,
+  .regolamento-capitolo-brown, .regolamento-capitolo-white-v, .regolamento-capitolo-navy-vi,
+  .parole-francesco-block, .parole-autobiography-block, .parole-cantico-block {
+    padding: 44px 20px !important;
+  }
+  .montini-history-container { padding: 0 !important; }
+  .montini-blocks-content { padding: 40px 20px !important; }
+  .parole-sapienza-block { padding: 0 !important; }
+  .intervista-qa { padding: 32px 16px !important; }
+  .dote-scuola-right { padding: 32px 20px !important; }
+
+  /* Number/icon columns beside text: put them above the text */
+  .montini-block-item, .dote-scuola-item { flex-direction: column; gap: 12px !important; }
+  .montini-block-number { min-width: 0 !important; }
+  .dote-scuola-icon { width: 48px !important; min-width: 48px !important; height: 48px !important; }
+  .montini-blocks-container, .montini-blocks-image { min-height: 0 !important; }
+  .montini-blocks-image { height: 280px; }
+
+  /* Justified text leaves big holes between words on a narrow screen */
+  [style*="text-align: justify"], .parole-sapienza-left p, .parole-sapienza-right p,
+  .parole-sapienza-block p { text-align: left !important; }
+
+  /* Tall fixed minimum heights leave empty space under short content */
+  [style*="min-height: 600px"], [style*="min-height: 700px"],
+  [style*="min-height: 800px"], [style*="min-height: 1000px"] { min-height: 0 !important; }
+  /* Photo cards: shorter, so a list of them is not one endless scroll */
+  [style*="min-height: 480px"] { min-height: 340px !important; }
+  [style*="min-height: 440px"] { min-height: 220px !important; }
+
+  /* Collapsed inline grids keep their desktop gap (often 80px) */
+  [style*="grid-template-columns"] { gap: 24px !important; }
+  /* ...except the teacher previews, which read better two per row */
+  [style*="repeat(4, minmax(0, 300px))"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 16px !important; }
+
+  /* Title + button rows: wrap instead of squeezing both */
+  [style*="justify-content: space-between"] { flex-wrap: wrap; row-gap: 16px; }
+
+  /* Buttons must not break onto two lines ("Scopri / di più") */
+  a[style*="white-space: nowrap"], button[style*="white-space: nowrap"] { white-space: nowrap !important; }
+
+  /* Teacher page header: photo above the name */
+  .docente-head { flex-direction: column; align-items: center !important; gap: 24px !important; margin-bottom: 32px !important; text-align: center; }
+  .docente-photo { width: 160px !important; height: 160px !important; min-width: 160px !important; }
+  .docente-name { font-size: 34px !important; padding-top: 0 !important; }
+
+  /* Teacher cards: fit the screen instead of running off the right edge */
+  .docenti-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .docenti-card { padding: 20px !important; gap: 16px !important; min-width: 0; }
+  .docenti-image-circle { width: 84px !important; height: 84px !important; min-width: 84px !important; }
+
+  /* Small print readable */
+  .cc-package div:first-child { font-size: 11px !important; }
+  .cc-package div:last-child { font-size: 12px !important; }
+  .dote-scuola-text { font-size: 15px !important; }
+  .dote-scuola-footer { font-size: 14px !important; }
+
+  /* 5x1000 heading: the tight letter-spacing crushed "1000" */
+  .cinquemille-heading { letter-spacing: -0.5px !important; }
+}
+@media (max-width: 480px) {
+  .docenti-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+@media (max-width: 768px) {
+  /* Paragraphs that never got a line height rendered cramped (about 1.2) */
+  p:not([style*="line-height"]) { line-height: 1.6; }
+
+  /* Contact page: side padding, gap and small print */
+  .contattaci-info-block, .contattaci-form-block { padding: 40px 20px !important; }
+  .contattaci-main-title { margin-bottom: 32px !important; }
+  .contattaci-subtitle { font-size: 14px !important; }
+  .form-row-two > * { min-width: 0; }
+  .form-row-two input, .form-row-two .form-input { width: 100%; box-sizing: border-box; }
+
+  /* Payments: title and button stack, IBAN wraps inside its box */
+  .pagamenti-info-header { flex-wrap: wrap; gap: 16px; }
+  .pagamenti-info-highlight { overflow-wrap: anywhere; }
+  .iban-code { font-size: 15px !important; }
+
+  /* Iscrizioni: bigger tap targets, smaller gaps, no justified text */
+  .iscrizioni-tab { padding: 12px 16px !important; font-size: 14px !important; }
+  .iscrizioni-spacer { height: 24px !important; }
+  .iscrizioni-desc, .iscrizioni-pagamenti-list { text-align: left !important; }
+
+  /* Rettore page: the tall image became a thin sliver */
+  .parole-sapienza-image { min-height: 280px !important; }
+
+  /* Image cards whose photo is still missing: don't leave tall empty boxes */
+  [style*="min-height: 400px"] { min-height: 220px !important; }
+  /* Fixed-height image blocks the earlier cap list missed */
+  [style*="; height: 350px"], [style^="height: 350px"] { height: 220px !important; }
+}
+
+
+/* Document pages with split layout (e.g. Circolari): text left, "Documenti" + buttons right */
+.docsplit { background: #fff; padding: 88px 80px; }
+.docsplit-inner {
+  max-width: 1240px; margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 64px; align-items: start;
+}
+.docsplit-title {
+  font-size: 32px; font-weight: 900; color: #001839; line-height: 1.2; margin: 0 0 20px;
+  padding-bottom: 18px; position: relative;
+}
+.docsplit-title::after { content: ''; position: absolute; left: 0; bottom: 0; width: 56px; height: 4px; border-radius: 2px; background: #0078bd; }
+.docsplit-text p { font-size: 17px; line-height: 1.8; color: #3a3f4b; margin: 0 0 16px; }
+@media (max-width: 900px) {
+  .docsplit { padding: 56px 20px; }
+  .docsplit-inner { grid-template-columns: 1fr; gap: 32px; }
+  .docsplit-title { font-size: 26px; }
+  .docsplit-text p { font-size: 16px; }
+}
+
+/* ── ISCRIZIONI: one heading per section (small label with a line, then the title) ── */
+.iscrizioni-eyebrow {
+  display: inline-block; margin: 0 0 14px;
+  font-size: 13px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase;
+  color: #0078bd; padding-bottom: 10px; position: relative;
+}
+.iscrizioni-eyebrow::after { content: ''; position: absolute; left: 0; bottom: 0; width: 40px; height: 3px; border-radius: 2px; background: currentColor; }
+.iscrizioni-eyebrow.light { color: rgba(255,255,255,0.85); }
+.iscrizioni-title { margin: 0 0 22px; }

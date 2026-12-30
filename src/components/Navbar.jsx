@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import schoolLogo from '../assets/school-logo.png'
 
@@ -23,7 +23,7 @@ const navItems = [
       'Chi siamo',
       'Il Montini ieri e oggi',
       'Intervista a Don Paolo Alliata',
-      'Le parole del rettore',
+      'Le parole del Rettore',
       'Docenti',
       'Il fondatore',
     ],
@@ -63,7 +63,7 @@ const navItems = [
           },
           { label: 'Eccellenza e sperimentazioni', path: '/eccellenza-e-sperimentazioni' },
           { label: 'Formazione scuola/lavoro', path: '/formazione-scuola-lavoro' },
-          { label: 'Progetto CONI/Miur', path: '/progetto-coni-miur' }
+          { label: 'Progetto CONI/MIM', path: '/progetto-coni-mim' }
         ]
       },
       'Le nostre iniziative',
@@ -79,6 +79,7 @@ const navItems = [
   {
     label: 'Comunicazioni',
     dropdown: [
+      'Circolari',
       'Colloqui con i genitori',
       'Calendario & Notizie',
     ],
@@ -132,13 +133,14 @@ const labelPaths = {
   'Chi siamo': '/chi-siamo',
   'Il Montini ieri e oggi': '/il-montini-ieri-e-oggi',
   'Intervista a Don Paolo Alliata': '/intervista-don-paolo-alliata',
-  'Le parole del rettore': '/le-parole-del-rettore',
+  'Le parole del Rettore': '/le-parole-del-rettore',
   'Docenti': '/docenti',
   'Il fondatore': '/il-fondatore',
   'Materiali e libri di testo': '/materiali-e-libri-di-testo',
   'Le nostre iniziative': '/le-nostre-iniziative',
   'Supporto agli studenti': '/supporto-agli-studenti',
   "L'estate del Montini": '/l-estate-del-montini',
+  'Circolari': '/circolari',
   'Colloqui con i genitori': '/colloqui-con-i-genitori',
   'Calendario & Notizie': '/calendario',
   'Trasparenza': '/trasparenza',
@@ -175,7 +177,7 @@ const mobileNav = [
       { label: 'Chi siamo', path: '/chi-siamo' },
       { label: 'Il Montini ieri e oggi', path: '/il-montini-ieri-e-oggi' },
       { label: 'Intervista a Don Paolo Alliata', path: '/intervista-don-paolo-alliata' },
-      { label: 'Le parole del rettore', path: '/le-parole-del-rettore' },
+      { label: 'Le parole del Rettore', path: '/le-parole-del-rettore' },
       { label: 'Docenti', path: '/docenti' },
       { label: 'Il fondatore', path: '/il-fondatore' },
     ],
@@ -202,6 +204,7 @@ const mobileNav = [
   {
     label: 'Comunicazioni',
     children: [
+      { label: 'Circolari', path: '/circolari' },
       { label: 'Colloqui con i genitori', path: '/colloqui-con-i-genitori' },
       { label: 'Calendario & Notizie', path: '/calendario' },
     ],
@@ -247,6 +250,19 @@ export default function Navbar() {
   const [submenuPosition, setSubmenuPosition] = useState('right')
   const [mobileOpen, setMobileOpen] = useState(false)
   const [mobileExpanded, setMobileExpanded] = useState(null)
+
+  // While the mobile menu is open: stop the page behind it from scrolling, and close it with Escape.
+  useEffect(() => {
+    if (!mobileOpen) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = (e) => { if (e.key === 'Escape') setMobileOpen(false) }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = prev
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [mobileOpen])
   const closeTimers = {}
 
   const handleDropdownRef = (ref, i) => {
@@ -508,7 +524,8 @@ export default function Navbar() {
       {/* Mobile hamburger */}
       <button
         className="topbar-hamburger"
-        aria-label="Menu"
+        aria-label={mobileOpen ? 'Chiudi menu' : 'Apri menu'}
+        aria-expanded={mobileOpen}
         onClick={() => setMobileOpen((o) => !o)}
       >
         <i className={mobileOpen ? 'fas fa-times' : 'fas fa-bars'}></i>

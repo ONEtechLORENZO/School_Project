@@ -78,6 +78,7 @@ const estateData = {
   'summerlife': {
     title: 'Summerlife',
     subtitle: 'Un\'inedita estate in movimento col Montini',
+    image: '/Summerlife.jpg',
     content: [
       "Caccia ai tesori della Lombardia! Un'inedita estate in movimento col Montini",
       "BERGAMO: Venerdì 12 giugno IL TESORO DELLA CARITÀ - Ritorno ore 7.15 a Crescenzago. Prova dell'orienteering. Esperienza di servizio con la Caritas. Merenda con gorgonzola. Poi sempre con la ciabattela lungo la Martesana fino al fiume e anche al sacco sul fiume. Ritorno, un pezzo in bici e uno con la MM, per le 21.00. Dare subito il nome Classroom per chi participa lunedi ore 16,30 nella classe di Fassini\n\nLECCO: martedi 16 giugno IL TESORO DELLE PIEVI - In treno fino a Civate e salita a piedi di monastero benedettino di San Pietro in Civate, con panorama e pic nic\n\nMONZA giovedi 25 giugno BRIANZA IL TESORO DELLE VOCAZIONI - In treno fino a Monza e poi pista cicliabile nel Parco di Monza con testimonianze (il tesoro della missione il tesoro del silenzio, il tesoro della fraternità)\n\nPAVIA Venerdì 3 luglio IL TESORO DEL MONACHESIMO - Biciclettata lungo il naviglio Pavese fino alla Certosa di Pavia\n\nCOMO Giovedi 9 luglio IL TESORO DELL'ACCOGLIENZA - In treno fino a Como → funzionare a Brunate → testimonianza Ammi → passeggiata in quota e gita al faro\n\nMILANO Martedi 14 luglio IL TESORO DELL'ARTE - Caccia al tesoro per le strade di Milano e incontro all'Abbazia di Chiaravalle e Nocetum\n\nSONDRIO Mercoledi 22 e giovedi 23 luglio IL TESORO DELLA CREAZIONE - In treno in Valtellina a Chiavenna e poi a piedi alle Cascate Acqua Fraggia. Ostello testimonianza Mondo e Famiglia, gastronomia valtellnese al Crotto Quartino (2 giorni, compresa la notte)\n\nIn standy:\n\nBRESCIA IL TESORO DELLA SANTITA' - In treno fino a Brescia e visita del Museo Santa Giulia e dei luoghi di Papa Montini\n\nVARESE IL TESORO DELLA PIETA' POPOLARE - In pullman fino a piedi del Sacro Monte + testimonianza dalle Suore di clausura\n\nCREMONA. IL TESORO DI CORAGGIO - In auto fino a Bozzolo, incontro e visita ai luoghi di don Primo Mazzolari\n\nLODI IL TESORO DELLA CURA - In auto fino a Codogno e incontro con il Sindaco e i primi contagiati Covid d'Italia. Pranzo in villa con grigliata da una famiglia del posto\n\nMANTOVA IL TESORO DELLA STORIA - In auto fino a Simione e gita con visita dei resti romani sul lago di Garda e alla Madonna del Frassino\n\nINOLTRE: IMBIANCATURA NEL GIARDINO DELLE SUORE DI CLAUSURA DI GORLA\n\nNonnostante il periodo assunto il Montini non si è fermato e, raccogliendo la proposta dell'Arcivescovo, ha messo in campo una serie di giornate alla scoperta del territorio e delle vocazioni della nostra meravigliosa terra."
@@ -183,6 +184,13 @@ export default function LEstatedelMontiniDetailPage() {
       {/* Content Section */}
       <section style={{ backgroundColor: '#0078bd', padding: '80px', minHeight: 'auto' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+          {estate.image && (
+            <img
+              src={estate.image}
+              alt={estate.title}
+              style={{ display: 'block', maxWidth: '100%', width: '640px', height: 'auto', borderRadius: '16px', margin: '0 0 40px 0' }}
+            />
+          )}
           {estate.content.map((paragraph, index) => (
             <p
               key={index}

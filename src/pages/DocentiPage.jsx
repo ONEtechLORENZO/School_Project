@@ -74,10 +74,25 @@ export default function DocentiPage() {
             <h3 className="docenti-name">Marino Marco</h3>
           </div>
 
+          <div className="docenti-card" style={{ cursor: 'pointer' }} onClick={() => handleCardClick('manenti-diego')}>
+            <div className="docenti-image-circle" style={{ backgroundImage: 'url(/Manenti.jpeg)', backgroundSize: 'cover', backgroundPosition: 'center' }}></div>
+            <h3 className="docenti-name">Manenti Diego</h3>
+          </div>
+
+          <div className="docenti-card" style={{ cursor: 'pointer' }} onClick={() => handleCardClick('gianotti-patrizia')}>
+            <div className="docenti-image-circle" style={{ backgroundImage: 'url(/Gianotti-768x768.jpg)', backgroundSize: 'cover', backgroundPosition: 'center' }}></div>
+            <h3 className="docenti-name">Gianotti Patrizia</h3>
+          </div>
+
           {/* DOCENTE 9 */}
           <div className="docenti-card" style={{ cursor: 'pointer' }} onClick={() => handleCardClick('gerra-nicoletta')}>
             <div className="docenti-image-circle" style={{ backgroundImage: 'url(/Gerra-768x769.jpg)', backgroundSize: '110%', backgroundPosition: 'center' }}></div>
             <h3 className="docenti-name">Gerra Nicoletta</h3>
+          </div>
+
+          <div className="docenti-card" style={{ cursor: 'pointer' }} onClick={() => handleCardClick('emide-federica')}>
+            <div className="docenti-image-circle" style={{ backgroundImage: 'url(/Emide.jpg)', backgroundSize: 'cover', backgroundPosition: 'center' }}></div>
+            <h3 className="docenti-name">Emide Federica</h3>
           </div>
 
           {/* DOCENTE 10 */}

@@ -22,7 +22,7 @@ export default function IscrzionePromessaBlock() {
 
         <div className="iscrizione-promessa-section">
           <h3 className="iscrizione-promessa-subtitle">Promessa</h3>
-          <p>Ogni anno ed in sede di consegna del modulo di iscrizione la famiglia deve dichiarare la promessa di contributo annuale secondo coscienza e possibilità economiche. Lo standard attuale è pari a euro 4500.</p>
+          <p>Ogni anno ed in sede di consegna del modulo di iscrizione la famiglia deve dichiarare la promessa di contributo annuale secondo coscienza e possibilità economiche. Lo standard attuale è pari a euro 5000.</p>
           <p>E' facoltà della famiglia impegnarsi per lo standard, per importi inferiori o superiori a seconda della disponibilità economica e della coscienza.</p>
           <p>E' importante tener presente che il costo alunno attuale è superiore ai 6000 euro anno e che la scuola copre quanto manca al contributo standard (iscrizione + promessa) attraverso la dote scuola (cui ricorrono le famiglie con minori disponibilità certificate), con i contributi di chi versa più dello standard e con donazioni o 5X1000.</p>
           <p>E' molto importante che le promesse una volta fatte siano confermate nel tempo (ogni promessa è debito…).</p>
@@ -30,7 +30,6 @@ export default function IscrzionePromessaBlock() {
           <p>Formule diverse di pagamento sono altresì accettate (carte di credito o bonifici) così come schemi di dilazione dei pagamenti più frequenti, ma sono da concordare con la segreteria amministrativa.</p>
         </div>
 
-        <a href="https://docs.google.com/document/d/1YEa8EPlgOqyJA2uwyvGjnCsau3nvlSWg/edit" target="_blank" rel="noreferrer" className="iscrizione-promessa-button">LEGGI TUTTO</a>
       </div>
     </div>
   )

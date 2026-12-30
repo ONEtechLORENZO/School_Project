@@ -26,13 +26,13 @@ export default function ChiSiamoSection() {
           <Link to="/chi-siamo" className="chi-siamo-btn">
             Scopri di più
           </Link>
-          <div className="chi-siamo-contact">
+          <a href="tel:+39025453975" className="chi-siamo-contact">
             <i className="fas fa-phone-volume"></i>
             <div>
               <small>Contattaci</small>
-              <strong>+39 02 1234 5678</strong>
+              <strong>+39 02 545 3975</strong>
             </div>
-          </div>
+          </a>
         </div>
       </div>
 

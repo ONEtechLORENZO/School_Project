@@ -64,7 +64,7 @@ export default function LEstatedelMontiniPage() {
               { title: 'Palermo 2019', slug: 'palermo-2019', subtitle: 'Volontariato con i ragazzi del Quartiere Zen' },
               { title: 'Chiavenna 2019', slug: 'chiavenna-2019', subtitle: 'Volontariato' },
               { title: 'Bogliasco 2019', slug: 'bogliasco-2019', subtitle: 'Volontariato con anziani e disabili' },
-              { title: 'Summerlife', slug: 'summerlife', subtitle: 'Un\'inedita estate in movimento col Montini' },
+              { title: 'Summerlife', slug: 'summerlife', image: 'Summerlife.jpg', darken: true, subtitle: 'Un\'inedita estate in movimento col Montini' },
               { title: 'Assisi 2023', slug: 'assisi-2023', subtitle: 'Assisi, comunità di Bose (san Masseo). Quindici intrepidi avventurieri affrontano il caldo fiato delle campagne umbre per condividere con i monaci il lavoro negli oliveti.' },
               { title: 'Val Formazza 2023', slug: 'val-formazza-2023', subtitle: 'Val Formazza, rifugio Claudio e Bruno (m 2710): una settimana di lavoro per aiutare la gestione del rifugio, e di contemplazione dell\'opera del Creatore.' },
               { title: 'Bogliasco 2023', slug: 'bogliasco-2023', subtitle: 'Un\'occasione di vicinanza agli ospiti di Casa Moresco di don Orione. Volontariato con persone disabili adulte.' },
@@ -79,12 +79,12 @@ export default function LEstatedelMontiniPage() {
                 style={{ textDecoration: 'none' }}
               >
                 <div
-                  style={{ backgroundColor: '#001839', borderRadius: '12px', padding: '40px 20px', minHeight: '480px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', cursor: 'pointer', transition: 'transform 0.2s', color: 'white', height: '100%', backgroundImage: card.slug === 'cracovia-2016' ? 'url(/Cracovia%202016%20%282%29%20copy.png)' : (card.image ? `url(/${encodeURIComponent(card.image)})` : `url(/${encodeURIComponent(card.title)}.png)`), backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}
+                  className="estate-card" style={{ backgroundColor: '#001839', borderRadius: '12px', padding: '40px 20px', minHeight: '480px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', cursor: 'pointer', transition: 'transform 0.2s', color: 'white', height: '100%', backgroundImage: 'linear-gradient(to bottom, rgba(0,24,57,0) 35%, rgba(0,24,57,0.9) 100%), ' + (card.slug === 'cracovia-2016' ? 'url(/Cracovia%202016%20%282%29%20copy.png)' : (card.image ? `url("/${encodeURIComponent(card.image)}")` : `url("/${encodeURIComponent(card.title)}.png")`)), backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}
                 >
                   <div style={{ height: '80px', marginBottom: '20px' }}></div>
                   <div>
                     <h3 style={{ fontSize: '18px', fontWeight: 600, margin: '0 0 12px 0', color: 'white' }}>{card.title}</h3>
-                    <p style={{ fontSize: '12px', fontWeight: 600, margin: 0, color: 'white', textTransform: 'uppercase', whiteSpace: 'pre-line', lineHeight: 1.6 }}>{card.subtitle}</p>
+                    <p style={{ fontSize: '13px', fontWeight: 600, margin: 0, color: 'white', textTransform: 'uppercase', whiteSpace: 'pre-line', lineHeight: 1.6 }}>{card.subtitle}</p>
                   </div>
                 </div>
               </Link>

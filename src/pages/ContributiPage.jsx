@@ -4,7 +4,6 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import ScrollTop from '../components/ScrollTop'
 import CinqueMilleBlock from '../components/CinqueMilleBlock'
-import ContributiBlock from '../components/ContributiBlock'
 import FareGenitoreSection from '../components/FareGenitoreSection'
 import EducativoEconomicoSection from '../components/EducativoEconomicoSection'
 import ContributiCooperativaSection from '../components/ContributiCooperativaSection'
@@ -45,7 +44,6 @@ export default function ContributiPage() {
       <IscrzionePromessaBlock />
       <DoteScuolaBlock />
       <CinqueMilleBlock />
-      <ContributiBlock />
       <VideoTour />
       <Footer />
       <ScrollTop />

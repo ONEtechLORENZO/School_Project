@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Routes, Route } from 'react-router-dom'
+import ScrollReveal from './components/ScrollReveal'
 import IscrizioniPage from './pages/IscrizioniPage'
 import ContributiPage from './pages/ContributiPage'
 import RegolamentoPage from './pages/RegolamentoPage'
@@ -51,6 +52,7 @@ import EventoTerraSantaPage from './pages/EventoTerraSantaPage'
 import LiceoClassicoNuoviLinguaggiPage from './pages/LiceoClassicoNuoviLinguaggiPage'
 import FondatorePage from './pages/FondatorePage'
 import PN2127Page from './pages/PN2127Page'
+import CircolariPage from './pages/CircolariPage'
 import CompetenzeSTEMPage from './pages/CompetenzeSTEMPage'
 import RiduzioneDivariPage from './pages/RiduzioneDivariPage'
 import BilancioPage from './pages/BilancioPage'
@@ -115,6 +117,8 @@ function App() {
   }, [])
 
   return (
+    <>
+    <ScrollReveal />
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/iscrizioni" element={<IscrizioniPage />} />
@@ -124,6 +128,7 @@ function App() {
       <Route path="/pagamenti" element={<PagamentiPage />} />
       <Route path="/contattaci" element={<ContattaciPage />} />
       <Route path="/colloqui-con-i-genitori" element={<ColloquiPage />} />
+      <Route path="/circolari" element={<CircolariPage />} />
       <Route path="/calendario" element={<CalendarioPage />} />
       <Route path="/montiniadi-2026" element={<MontinialiDetailPage />} />
       <Route path="/centro-culturale-50-anni" element={<CentroCulturaleDetailPage />} />
@@ -161,6 +166,8 @@ function App() {
       <Route path="/eccellenza-e-sperimentazioni" element={<EccellenzaSperimentazioniPage />} />
       <Route path="/eccellenza-e-sperimentazioni/:slug" element={<EccellenzaDetailPage />} />
       <Route path="/formazione-scuola-lavoro" element={<FormazioneScuolaLavoroPage />} />
+      <Route path="/progetto-coni-mim" element={<ProgettoConiMiurPage />} />
+      {/* Old URL kept so existing links still work */}
       <Route path="/progetto-coni-miur" element={<ProgettoConiMiurPage />} />
       <Route path="/certificazioni-linguistiche-classico" element={<CertificazioniClassicoPage />} />
       <Route path="/certificazioni-linguistiche-linguistico" element={<CertificazioniLinguisticoPage />} />
@@ -181,6 +188,7 @@ function App() {
       <Route path="/privacy-policy" element={<PrivacyPage />} />
       <Route path="/cookie-policy" element={<PrivacyPage />} />
     </Routes>
+    </>
   )
 }
 

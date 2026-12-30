@@ -38,7 +38,7 @@ export default function MontinialiDetailPage() {
                 Montiniadi 2026
               </h1>
               <div style={{ fontSize: '14px', color: '#999' }}>
-                <p style={{ margin: '0 0 8px 0' }}>Published</p>
+                <p style={{ margin: '0 0 8px 0' }}>Pubblicato il</p>
                 <p style={{ margin: 0, fontSize: '16px', color: 'white', fontWeight: 600 }}>08/04/2026</p>
               </div>
             </div>
@@ -69,7 +69,7 @@ export default function MontinialiDetailPage() {
                 📍 Informazioni evento
               </h2>
 
-              <ul style={{ fontSize: '16px', lineHeight: 2 }}>
+              <ul style={{ fontSize: '16px', lineHeight: 2, paddingLeft: '22px' }}>
                 <li><strong>Data:</strong> 05 maggio 2026</li>
                 <li><strong>Orario:</strong> 08:30</li>
                 <li><strong>Luogo:</strong> Campo Giuriati, Milano</li>

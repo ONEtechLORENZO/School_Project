@@ -24,16 +24,24 @@ export default function ViaggiStudioClassicoPage() {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '30px' }}>
             {[
+              // Upcoming trips: names only for now, so they are not clickable.
+              // Add a slug (and a page in ViaggiStudioDetailPage) when photos and text arrive.
+              { title: 'Cammino di Dante 2027', upcoming: true },
+              { title: 'Roma 2027', upcoming: true },
+              { title: 'Napoli 2027', upcoming: true },
               { title: 'Sicilia 2025', slug: 'sicilia-2025' },
               { title: 'Dublino 2025', slug: 'dublino-2025' },
               { title: 'Cammino di Dante 2025', slug: 'cammino-dante-2025' },
               { title: 'Assisi 2023', slug: 'assisi-2023' },
               { title: 'La IV classico a Teatro', slug: 'la-iv-classico-a-teatro' },
               { title: 'Viaggio Studio', slug: 'viaggio-studio' }
-            ].map((trip, index) => (
-              <Link
+            ].map((trip, index) => {
+              const Wrapper = trip.upcoming ? 'div' : Link
+              const wrapperProps = trip.upcoming ? {} : { to: `/viaggi-studio-classico/${trip.slug}` }
+              return (
+              <Wrapper
                 key={index}
-                to={`/viaggi-studio-classico/${trip.slug}`}
+                {...wrapperProps}
                 style={{ textDecoration: 'none' }}
               >
                 <div
@@ -45,11 +53,11 @@ export default function ViaggiStudioClassicoPage() {
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
-                    cursor: 'pointer',
+                    cursor: trip.upcoming ? 'default' : 'pointer',
                     transition: 'transform 0.2s',
                     color: 'white',
                     height: '100%',
-                    backgroundImage: `url(/${encodeURIComponent(trip.title)}.png)`,
+                    backgroundImage: trip.upcoming ? 'none' : `url("/${encodeURIComponent(trip.title)}.png")`,
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                     backgroundRepeat: 'no-repeat'
@@ -57,13 +65,19 @@ export default function ViaggiStudioClassicoPage() {
                 >
                   <div style={{ height: '80px', marginBottom: '20px' }}></div>
                   <div>
+                    {trip.upcoming && (
+                      <p style={{ fontSize: '13px', fontWeight: 600, letterSpacing: '2px', textTransform: 'uppercase', color: '#34b8fe', margin: '0 0 8px 0' }}>
+                        In programma
+                      </p>
+                    )}
                     <h3 style={{ fontSize: '22px', fontWeight: 900, margin: 0, color: 'white' }}>
                       {trip.title}
                     </h3>
                   </div>
                 </div>
-              </Link>
-            ))}
+              </Wrapper>
+              )
+            })}
           </div>
         </div>
       </div>

@@ -59,7 +59,7 @@ export default function LeNostreIniziativePage() {
                 to={`/iniziative/${card.slug}`}
                 style={{ textDecoration: 'none' }}
               >
-                <div style={{ backgroundColor: '#001839', borderRadius: '12px', padding: '40px 20px', minHeight: '400px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', cursor: 'pointer', transition: 'transform 0.2s', color: 'white', height: '100%', backgroundImage: `url(/${encodeURIComponent(card.title)}.png)`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}>
+                <div style={{ backgroundColor: '#001839', borderRadius: '12px', padding: '40px 20px', minHeight: '400px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', cursor: 'pointer', transition: 'transform 0.2s', color: 'white', height: '100%', backgroundImage: `url("/${encodeURIComponent(card.title)}.png")`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}>
                   <div style={{ height: '100px', marginBottom: '20px' }}></div>
                   <div>
                     <h3 style={{ fontSize: '18px', fontWeight: 600, margin: '0 0 12px 0', color: 'white' }}>{card.title}</h3>

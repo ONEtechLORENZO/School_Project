@@ -45,7 +45,7 @@ export default function PerchéClassicoPage() {
 
           <div style={{ marginTop: '60px', paddingTop: '40px', borderTop: '1px solid #e0e0e0' }}>
             <p style={{ fontSize: '15px', lineHeight: 1.8, color: '#666', margin: 0 }}>
-              Qui potete trovare il Piano dell'Offerta Formativa: <a href="https://docs.google.com/document/d/1aVCzltJ-FPL6X32iF2hdEk-DE3LGab_2/edit" target="_blank" rel="noreferrer" style={{ color: '#0078bd', textDecoration: 'none', fontWeight: 600 }}>https://docs.google.com/document/d/1aVCzltJ-FPL6X32iF2hdEk-DE3LGab_2/edit</a>
+              Qui potete trovare il Piano dell'Offerta Formativa: <a href="https://drive.google.com/file/d/1vjNQuf88p2DPyjnMDYjTDc1r7k17QqOu/view?usp=sharing" target="_blank" rel="noreferrer" style={{ color: '#0078bd', textDecoration: 'none', fontWeight: 600 }}>PTOF del Liceo Classico</a>
             </p>
           </div>
         </div>

@@ -126,21 +126,21 @@ export default function CertificazioniPage() {
         </div>
       </section>
 
-      {/* Progetto CONI/Miur Block */}
+      {/* Progetto CONI/MIM Block */}
       <section style={{ backgroundColor: 'white', padding: '120px', minHeight: 'auto' }}>
         <div style={{ maxWidth: '1400px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1.2fr 1fr', gap: '60px', alignItems: 'center' }}>
           {/* Left Content */}
           <div>
             <p style={{ color: '#0078bd', fontSize: '14px', fontWeight: 600, letterSpacing: '2px', margin: 0, marginBottom: '16px', textTransform: 'uppercase' }}>
-              PROGETTO CONI/MIUR
+              PROGETTO CONI/MIM
             </p>
             <h2 style={{ fontSize: '42px', fontWeight: 900, color: '#001839', lineHeight: 1.2, margin: 0 }}>
-              Progetto CONI/Miur
+              Progetto CONI/MIM
             </h2>
           </div>
 
           {/* Center - Image */}
-          <div style={{ overflow: 'hidden', borderRadius: '20px', height: '350px', backgroundImage: 'url(/ProgettoCONIMiur.png)', backgroundSize: 'contain', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}>
+          <div style={{ overflow: 'hidden', borderRadius: '20px', height: '350px', backgroundImage: 'url(/StudenteAtleta2025.jpg)', backgroundSize: 'contain', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}>
           </div>
 
           {/* Right Content */}
@@ -148,7 +148,7 @@ export default function CertificazioniPage() {
             <p style={{ fontSize: '16px', lineHeight: 1.8, color: '#100f2c', marginBottom: '35px' }}>
               Sei un atleta di alto livello e vuoi fare una scuola di alto livello? Al Montini puoi!
             </p>
-            <a href="/progetto-coni-miur" style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', backgroundColor: '#001839', color: 'white', padding: '14px 36px', borderRadius: '6px', textDecoration: 'none', fontWeight: 600, fontSize: '15px', cursor: 'pointer' }}>
+            <a href="/progetto-coni-mim" style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', backgroundColor: '#001839', color: 'white', padding: '14px 36px', borderRadius: '6px', textDecoration: 'none', fontWeight: 600, fontSize: '15px', cursor: 'pointer' }}>
               Scopri di più
               <span style={{ fontSize: '20px' }}>→</span>
             </a>

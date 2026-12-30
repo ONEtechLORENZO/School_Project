@@ -4,7 +4,7 @@ export default function ContributiCooperativaSection() {
       <div className="contributi-coop-left">
         <h3 className="contributi-coop-title">I contributi Economici (e non) alla cooperativa</h3>
         <div className="contributi-coop-content">
-          <p>I genitori, in primis e fattivamente, attraverso la quota di partecipazione di euro 25 una tantum, diventano soci della cooperativa che gestisce amministrativamente la scuola. In questo senso partecipano a riunioni sull'andamento della scuola, alle assemblee di approvazione del bilancio ed alcuni di loro sono presenti nel consiglio di amministrazione della stessa cooperativa a supporto degli organi di governo della scuola e della cooperativa (presidente della cooperativa, coordinatore didattico e suoi vice, Rettore -àLink organigramma)</p>
+          <p>I genitori, in primis e fattivamente, attraverso la quota di partecipazione di euro 25 una tantum, diventano soci della cooperativa che gestisce amministrativamente la scuola. In questo senso partecipano a riunioni sull'andamento della scuola, alle assemblee di approvazione del bilancio ed alcuni di loro sono presenti nel consiglio di amministrazione della stessa cooperativa a supporto degli organi di governo della scuola e della cooperativa (presidente della cooperativa, coordinatore didattico e suoi vice, Rettore).</p>
 
           <p>Con l'iscrizione scolastica uno dei genitori deve obbligatoriamente diventare socio fruitore della Cooperativa Milano 15 : è condizione per la fruizione del servizio : l'acquisto della quota della cooperativa va completato entro 1 mese da primo ingresso alunno a scuola.</p>
 
@@ -27,7 +27,7 @@ export default function ContributiCooperativaSection() {
               rel="noreferrer"
               style={{ color: '#000', fontWeight: 700, textDecoration: 'underline' }}
             >
-              Patto di corresponsabilità link da leggere
+              Leggi il Patto di corresponsabilità
             </a>
           </p>
         </div>

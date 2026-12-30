@@ -107,8 +107,10 @@ export default function ContattaciBlock() {
             </div>
 
             <div className="contattaci-item">
-              <h4 className="contattaci-label">Lunedì-Sabato:</h4>
+              <h4 className="contattaci-label">Lunedì-Venerdì:</h4>
               <p className="contattaci-value">8:00 – 16:00</p>
+              <h4 className="contattaci-label">Sabato:</h4>
+              <p className="contattaci-value">8:00 – 12:00</p>
             </div>
 
             <div className="contattaci-item">
@@ -118,7 +120,12 @@ export default function ContattaciBlock() {
 
             <div className="contattaci-item">
               <h3 className="contattaci-section-title">Social media</h3>
-              <p className="contattaci-social">Instagram: @istitutomontini</p>
+              <p className="contattaci-social">
+                <a href="https://www.instagram.com/istitutomontini/" target="_blank" rel="noreferrer">Instagram: @istitutomontini</a>
+              </p>
+              <p className="contattaci-social">
+                <a href="https://www.facebook.com/Istituto.Montini/?locale=it_IT" target="_blank" rel="noreferrer">Facebook: Istituto G.B. Montini</a>
+              </p>
             </div>
           </div>
 

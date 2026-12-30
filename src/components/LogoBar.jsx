@@ -1,17 +1,28 @@
-import logo1 from '../assets/logo1.png'
-import logo2 from '../assets/logo2.png'
-import logo3 from '../assets/logo3.png'
-import logo4 from '../assets/logo4.png'
+import logoNuvola from '../assets/logo1.png'
+import logoChiesaMilano from '../assets/logo2.png'
+import logoMim from '../assets/logo-mim.png'
+import logoUnica from '../assets/logo-unica.svg'
 
-const logos = [logo1, logo2, logo3, logo4]
+const links = [
+  {
+    src: logoNuvola,
+    alt: 'Nuvola – Registro elettronico',
+    // nuvola.madisoft.it starts the login itself. The long link in the request had a
+    // one-time "state" value in it, which can fail with an error once it is stale.
+    href: 'https://nuvola.madisoft.it/',
+  },
+  { src: logoChiesaMilano, alt: 'Chiesa di Milano', href: 'https://www.chiesadimilano.it/' },
+  { src: logoMim, alt: "MIM – Ministero dell'Istruzione e del Merito", href: 'https://www.mim.gov.it/web/guest/home' },
+  { src: logoUnica, alt: 'UNICA – Piattaforma del Ministero', href: 'https://unica.istruzione.gov.it/portale/it/home' },
+]
 
 export default function LogoBar() {
   return (
     <div className="logo-bar">
-      {logos.map((src, i) => (
-        <div className="logo-bar-item" key={i}>
-          <img src={src} alt={`partner-${i + 1}`} />
-        </div>
+      {links.map((l) => (
+        <a className="logo-bar-item" key={l.alt} href={l.href} target="_blank" rel="noreferrer" aria-label={l.alt}>
+          <img src={l.src} alt={l.alt} />
+        </a>
       ))}
     </div>
   )

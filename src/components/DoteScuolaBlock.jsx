@@ -47,19 +47,6 @@ export default function DoteScuolaBlock() {
           <p className="dote-scuola-text">Nel periodo di apertura delle richieste (tipicamente tra novembre e dicembre) la scuola si impegna a: contattare tutte le famiglie che hanno dato la disponibilità e quelles che sulla base delle promesse potrebbero essere nella posizione di richiederla apire uno sportello di assistenza per «abilitarsi alla richiesta», owero verificando il possesso del requisito Isee e il possesso di uno spid per accesso al portale per la richiesta supportare le famiglie nella corretta interazione con il portale al fine di completare le richieste in modo corretto e nei tempi richiesti</p>
         </div>
 
-        <div className="dote-scuola-item">
-          <div className="dote-scuola-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"></path>
-              <polyline points="12 6 12 12 16 14"></polyline>
-            </svg>
-          </div>
-          <div>
-            <p className="dote-scuola-text">Sarà inoltre necessario indicare in quante rate si intende erogare e con che mezzo di pagamento. Aderire ad una delle formule proposte (1-2 o 3 rate con RID) aiuterà la nostra segreteria nel proprio lavoro.</p>
-            <p className="dote-scuola-text">Formule diverse di pagamento sono altresì accettate (carte di credito o bonifici) così come schemi di dilazione dei pagamenti più frequenti, ma sono da concordare con la segreteria amministrativa.</p>
-          </div>
-        </div>
-
         <p className="dote-scuola-footer">Responsabile della assistenza è Roberto Verdino raggiungibile ai contatti della scuola</p>
       </div>
     </div>

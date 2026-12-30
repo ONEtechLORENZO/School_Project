@@ -52,44 +52,33 @@ export default function CentroCulturalePage() {
     <>
       <Navbar />
 
-      {/* HEADER SECTION */}
-      <section className="intervista-container">
-        <div className="intervista-image" style={{ background: 'url(/Don%20Carlo%20Calori456.png) center / cover no-repeat' }}></div>
-        <div className="intervista-content">
-          <p className="intervista-eyebrow">Centro culturale</p>
-          <h1 className="intervista-name">Don Carlo Calori</h1>
-          <p className="intervista-subtitle">Corsi, incontri e iniziative culturali in dialogo con l'Istituto G. B. Montini</p>
-
-          <p className="intervista-description">
-            Il Centro Culturale Don Carlo Calori, in dialogo costante con l'Istituto Montini, rappresenta da anni un punto di riferimento culturale vivo e dinamico nel panorama educativo e sociale di Milano.
-          </p>
-        </div>
-      </section>
-
       {/* CORSI 2026-2027: programma, iscrizione, materiali */}
       <section style={{ backgroundColor: '#001839', padding: '80px' }}>
         <div className="cc-wrap" style={{ maxWidth: '100%', paddingLeft: '60px', paddingRight: '60px' }}>
-          <p style={{ fontSize: '14px', fontWeight: 600, color: '#34b8fe', textTransform: 'uppercase', margin: '0 0 12px 0' }}>
-            Anno accademico 2026-2027
-          </p>
-          <h2 style={{ fontSize: '48px', fontWeight: 900, color: 'white', margin: '0 0 24px 0', lineHeight: 1.2 }}>
-            I corsi del Centro
-          </h2>
-          <p style={{ fontSize: '17px', lineHeight: 1.8, color: 'rgba(255,255,255,0.9)', margin: '0 0 12px 0', maxWidth: '800px' }}>
-            Un viaggio pieno di incontri attraverso arte, letteratura, musica, cinema e soprattutto passione: quattordici corsi tenuti da docenti del Montini e da ospiti.
-          </p>
-          <p style={{ fontSize: '16px', lineHeight: 1.8, color: 'rgba(255,255,255,0.9)', margin: '0 0 40px 0' }}>
-            <strong>Quando:</strong> il lunedì e il mercoledì, dalle 18.00 alle 19.30 · <strong>Dove:</strong> Istituto Montini, Corso di Porta Romana 105, Milano
-          </p>
-
-          {/* Programma */}
-          <a href="/Centro-Culturale-Corsi.png" target="_blank" rel="noreferrer" style={{ display: 'block', maxWidth: '1100px', margin: '0 auto 48px' }}>
-            <img
-              src="/Centro-Culturale-Corsi.png"
-              alt="Programma dei corsi 2026-2027 del Centro Culturale Don Carlo Calori: titoli, relatori e date"
-              style={{ width: '100%', height: 'auto', borderRadius: '12px', display: 'block' }}
-            />
-          </a>
+          {/* The poster and the courses come first; don Carlo has his own section below and on /il-fondatore */}
+          {/* Intro (left) + poster (right) */}
+          <div className="cc-intro">
+            <div className="cc-intro-text">
+              <p style={{ fontSize: '14px', fontWeight: 600, color: '#34b8fe', textTransform: 'uppercase', margin: '0 0 12px 0' }}>
+                Centro Culturale Don Carlo Calori · Anno accademico 2026-2027
+              </p>
+              <h1 style={{ fontSize: '48px', fontWeight: 900, color: 'white', margin: '0 0 24px 0', lineHeight: 1.2 }}>
+                I corsi del Centro
+              </h1>
+              <p style={{ fontSize: '17px', lineHeight: 1.8, color: 'rgba(255,255,255,0.9)', margin: '0 0 12px 0', maxWidth: '800px' }}>
+                Un viaggio pieno di incontri attraverso arte, letteratura, musica, cinema e soprattutto passione: quattordici corsi tenuti da docenti del Montini e da ospiti.
+              </p>
+              <p style={{ fontSize: '16px', lineHeight: 1.8, color: 'rgba(255,255,255,0.9)', margin: 0 }}>
+                <strong>Quando:</strong> il lunedì e il mercoledì, dalle 18.00 alle 19.30 · <strong>Dove:</strong> Istituto Montini, Corso di Porta Romana 105, Milano
+              </p>
+            </div>
+            <a href="/Centro-Culturale-Corsi.png" target="_blank" rel="noreferrer" className="cc-poster">
+              <img
+                src="/Centro-Culturale-Corsi.png"
+                alt="Programma dei corsi 2026-2027 del Centro Culturale Don Carlo Calori: titoli, relatori e date"
+              />
+            </a>
+          </div>
 
           {/* Iscrizione (left) + Materiali e contatti (right) */}
           <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: '32px', alignItems: 'stretch' }}>
@@ -164,6 +153,29 @@ export default function CentroCulturalePage() {
               </div>
             </div>
           </div>
+
+          {/* REGALA UN CORSO */}
+          <div className="cc-card cc-gift" style={{ ...cardStyle, marginTop: '32px', display: 'flex', alignItems: 'center', gap: '28px', flexWrap: 'wrap' }}>
+            <span className="cc-dl-icon" style={{ width: '56px', height: '56px', fontSize: '22px', flexShrink: 0 }}>
+              <i className="fas fa-gift"></i>
+            </span>
+            <div style={{ flex: '1 1 320px' }}>
+              <p style={{ ...cardEyebrow, marginBottom: '6px' }}>Un'idea regalo</p>
+              <h3 style={{ ...cardTitle, margin: '0 0 8px 0' }}>Regala un corso a un amico</h3>
+              <p style={{ fontSize: '16px', lineHeight: 1.7, color: 'rgba(255,255,255,0.8)', margin: 0 }}>
+                Vuoi regalare un corso del Centro Culturale? Scrivici a{' '}
+                <a href="mailto:centroculturale@istitutomontinilcll.com" style={{ color: '#34b8fe', fontWeight: 600 }}>centroculturale@istitutomontinilcll.com</a>
+                {' '}indicando il corso che vuoi regalare.
+              </p>
+            </div>
+            <a
+              href={`mailto:centroculturale@istitutomontinilcll.com?subject=${encodeURIComponent('Regalo di un corso del Centro Culturale')}`}
+              className="cc-cta"
+            >
+              Regala un corso
+              <i className="fas fa-arrow-right"></i>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -180,7 +192,7 @@ export default function CentroCulturalePage() {
           </div>
         </div>
 
-        <div className="qa-block qa-block-futuro" style={{ background: 'linear-gradient(rgba(52,184,254,0.5), rgba(52,184,254,0.5)), url(/Guardando%20al%20futuro.png)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
+        <div className="qa-block qa-block-futuro" style={{ background: 'linear-gradient(rgba(0,92,170,0.72), rgba(0,40,95,0.82)), url(/Guardando%20al%20futuro.png)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
           <div className="qa-icon">
             <i className="fas fa-lightbulb"></i>
           </div>

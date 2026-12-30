@@ -52,7 +52,7 @@ export default function EccellenzaSperimentazioniPage() {
                     transition: 'transform 0.2s',
                     color: 'white',
                     height: '100%',
-                    backgroundImage: `url(/${encodeURIComponent(item.title)}.png)`,
+                    backgroundImage: `url("/${encodeURIComponent(item.title)}.png")`,
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                     backgroundRepeat: 'no-repeat'

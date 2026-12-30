@@ -136,6 +136,15 @@ export default function CalendarioPage() {
             Prossimi eventi
           </h2>
 
+          <a
+            href="https://docs.google.com/document/d/1-adVi_9L5ps8qPD81Dl91wjAZ02HZxl7ziRFnhSfIwc/edit?hl=it&tab=t.0"
+            target="_blank"
+            rel="noreferrer"
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', backgroundColor: '#001839', color: 'white', padding: '14px 32px', borderRadius: '30px', textDecoration: 'none', fontWeight: 700, fontSize: '15px', margin: '-30px 0 50px 0' }}
+          >
+            Apri il calendario completo <i className="fas fa-arrow-up-right-from-square"></i>
+          </a>
+
           <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
             {events.map((event, index) => (
               <div
@@ -223,7 +232,7 @@ export default function CalendarioPage() {
                     height: '480px',
                     borderRadius: '12px',
                     cursor: 'pointer',
-                    backgroundImage: `url(/${encodeURIComponent(article.image)})`,
+                    backgroundImage: `url("/${encodeURIComponent(article.image)}")`,
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                     backgroundRepeat: 'no-repeat',

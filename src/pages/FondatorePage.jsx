@@ -31,7 +31,7 @@ export default function FondatorePage() {
 
       {/* BIOGRAPHY SECTIONS */}
       <section className="intervista-qa">
-        <div className="qa-block" style={{ background: 'linear-gradient(rgba(52,184,254,0.5), rgba(52,184,254,0.5)), url(/School.png)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
+        <div className="qa-block" style={{ background: 'linear-gradient(rgba(0,92,170,0.72), rgba(0,40,95,0.82)), url(/School.png)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
           <div className="qa-icon">
             <i className="fas fa-church"></i>
           </div>
@@ -61,7 +61,7 @@ export default function FondatorePage() {
           </div>
         </div>
 
-        <div className="qa-block qa-block-family" style={{ background: 'linear-gradient(rgba(52,184,254,0.5), rgba(52,184,254,0.5)), url(/Family.png)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
+        <div className="qa-block qa-block-family" style={{ background: 'linear-gradient(rgba(0,92,170,0.72), rgba(0,40,95,0.82)), url(/Family.png)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
           <div className="qa-icon">
             <i className="fas fa-award"></i>
           </div>

@@ -46,7 +46,7 @@ export default function ViaggiStudioLinguisticoPage() {
                     transition: 'transform 0.2s',
                     color: 'white',
                     height: '100%',
-                    backgroundImage: `url(/${encodeURIComponent(trip.title)}.png)`,
+                    backgroundImage: `url("/${encodeURIComponent(trip.title)}.png")`,
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                     backgroundRepeat: 'no-repeat'

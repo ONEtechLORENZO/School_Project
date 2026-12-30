@@ -84,9 +84,13 @@ export default function LiceoClassicoNuoviLinguaggiPage() {
           </div>
 
           <div style={{ marginTop: '40px', paddingTop: '40px', borderTop: '1px solid #e0e0e0' }}>
-            <a href="https://gamma.app/docs/Liceo-Classico-Media-e-Comunicazione-kz92flgke9bphzj?mode=doc" target="_blank" rel="noreferrer" style={{ color: '#0078bd', textDecoration: 'none', fontWeight: 600, fontSize: '15px', wordBreak: 'break-all' }}>
-              https://gamma.app/docs/Liceo-Classico-Media-e-Comunicazione-kz92flgke9bphzj?mode=doc
-            </a>
+            <p style={{ fontSize: '15px', lineHeight: 1.7, color: '#100f2c', margin: 0 }}>
+              A{' '}
+              <a href="https://gamma.app/docs/Liceo-Classico-Media-e-Comunicazione-kz92flgke9bphzj?mode=doc" target="_blank" rel="noreferrer" style={{ color: '#0078bd', textDecoration: 'underline', fontWeight: 600 }}>
+                questo link
+              </a>{' '}
+              una presentazione dettagliata del progetto.
+            </p>
           </div>
         </div>
       </div>

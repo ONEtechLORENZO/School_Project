@@ -8,7 +8,7 @@ const tabs = [
   { label: 'Classico', target: 'classico' },
   { label: 'Linguistico economico giuridico', target: 'linguistico' },
   { label: 'Documenti comuni', target: 'comuni' },
-  { label: 'Documenti Maturità 2026', target: 'maturita' },
+  { label: 'Documenti Maturità', target: 'maturita' },
 ]
 
 function scrollTo(id) {
@@ -147,8 +147,8 @@ export default function MaterialiScolasticiPage() {
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}>
             <div>
-              <p style={{ fontSize: '16px', color: '#100f2c', margin: '0 0 12px 0' }}>Il calendario scolastico annuale per l'anno 2025/2026</p>
-              <a href="https://drive.google.com/file/d/1AxJSGF-DJ-RfM4308EBdElsTSZQdL7Eo/view" target="_blank" rel="noreferrer" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#0078bd', color: 'white', padding: '16px 24px', borderRadius: '8px', textDecoration: 'none', fontWeight: 600, fontSize: '15px', cursor: 'pointer' }}>Calendario scolastico</a>
+              <p style={{ fontSize: '16px', color: '#100f2c', margin: '0 0 12px 0' }}>Il calendario scolastico annuale per l'anno 2026/2027</p>
+              <a href="https://docs.google.com/spreadsheets/d/1iPWPpQZB09vCW3GVWmGiwLhVNpSO0z7k/edit?usp=sharing&ouid=104508161892343363028&rtpof=true&sd=true" target="_blank" rel="noreferrer" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#0078bd', color: 'white', padding: '16px 24px', borderRadius: '8px', textDecoration: 'none', fontWeight: 600, fontSize: '15px', cursor: 'pointer' }}>Calendario scolastico</a>
             </div>
             <div>
               <p style={{ fontSize: '16px', color: '#100f2c', margin: '0 0 12px 0' }}>Il RAV (Rapporto di Autovalutazione) per l'anno scolastico 2025/2026</p>
@@ -156,7 +156,10 @@ export default function MaterialiScolasticiPage() {
             </div>
             <div>
               <p style={{ fontSize: '16px', color: '#100f2c', margin: '0 0 12px 0' }}>Il PTOF (Piano Triennale dell'Offerta Formativa)</p>
-              <a href="https://drive.google.com/file/d/12Rke74A-c_EiurVYHH3h83axiO2g8xnS/view" target="_blank" rel="noreferrer" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#0078bd', color: 'white', padding: '16px 24px', borderRadius: '8px', textDecoration: 'none', fontWeight: 600, fontSize: '15px', cursor: 'pointer' }}>PTOF</a>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                <a href="https://drive.google.com/file/d/1vjNQuf88p2DPyjnMDYjTDc1r7k17QqOu/view?usp=sharing" target="_blank" rel="noreferrer" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#0078bd', color: 'white', padding: '16px 24px', borderRadius: '8px', textDecoration: 'none', fontWeight: 600, fontSize: '15px', cursor: 'pointer' }}>PTOF Liceo Classico</a>
+                <a href="https://drive.google.com/file/d/1UwZF31kqn9vZumsfLbSR1zzAK3fRl6aE/view?usp=sharing" target="_blank" rel="noreferrer" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#0078bd', color: 'white', padding: '16px 24px', borderRadius: '8px', textDecoration: 'none', fontWeight: 600, fontSize: '15px', cursor: 'pointer' }}>PTOF Liceo Linguistico</a>
+              </div>
             </div>
             <div>
               <p style={{ fontSize: '16px', color: '#100f2c', margin: '0 0 12px 0' }}>Il Patto di corresponsabilità</p>
@@ -166,25 +169,15 @@ export default function MaterialiScolasticiPage() {
         </div>
       </section>
 
-      {/* Documenti Maturità 2026 Section */}
+      {/* Documenti Maturità Section: the 2026 documents were removed; the 2026/2027 ones arrive in May */}
       <section id="maturita" style={{ backgroundColor: '#001839', padding: '80px', minHeight: 'auto' }}>
-        <div style={{ maxWidth: '1400px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '80px', alignItems: 'flex-start' }}>
-          <div>
-            <h2 style={{ fontSize: '42px', fontWeight: 900, color: 'white', lineHeight: 1.2, marginBottom: '40px', marginTop: 0 }}>
-              Documenti Maturità 2026
-            </h2>
-            <div style={{ fontSize: '16px', lineHeight: 1.8, color: 'white' }}>
-              <p style={{ fontWeight: 600, marginBottom: '16px' }}>Di seguito i documenti scaricabili:</p>
-              <p style={{ margin: '0 0 8px 0' }}>1. Documento finale 2025-2026 5 LL.docx</p>
-              <p style={{ margin: '0 0 8px 0' }}>2. Documento finale 2025-2026 classe VB LC.pdf</p>
-              <p style={{ margin: 0 }}>3. Documento di classe V classico A.pdf</p>
-            </div>
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            <a href="/Documento-finale-2025-2026-5-LL.docx" download style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#0078bd', color: 'white', padding: '16px 24px', borderRadius: '8px', textDecoration: 'none', fontWeight: 600, fontSize: '15px', cursor: 'pointer' }}>Documento finale 2025–2026 5 LL.docx</a>
-            <a href="/Documento-finale-2025-2026-classe-VB-LC.pdf" target="_blank" rel="noreferrer" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#0078bd', color: 'white', padding: '16px 24px', borderRadius: '8px', textDecoration: 'none', fontWeight: 600, fontSize: '15px', cursor: 'pointer' }}>Documento finale 2025–2026 classe VB LC.pdf</a>
-            <a href="/Documento-di-classe-V-classico-A.pdf" target="_blank" rel="noreferrer" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#0078bd', color: 'white', padding: '16px 24px', borderRadius: '8px', textDecoration: 'none', fontWeight: 600, fontSize: '15px', cursor: 'pointer' }}>Documento di classe V classico A.pdf</a>
-          </div>
+        <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
+          <h2 style={{ fontSize: '42px', fontWeight: 900, color: 'white', lineHeight: 1.2, marginBottom: '24px', marginTop: 0 }}>
+            Documenti Maturità
+          </h2>
+          <p style={{ fontSize: '16px', lineHeight: 1.8, color: 'white', margin: 0 }}>
+            I documenti per l'Esame di Stato dell'anno scolastico 2026/2027 saranno disponibili a maggio.
+          </p>
         </div>
       </section>
 

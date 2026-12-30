@@ -42,11 +42,12 @@ function PagamentiScuolaPay({ light }) {
   )
 }
 
-function IscrizioneCta({ light }) {
+// `title` is the heading for this section's call to action (it was the same "anni successivi" text everywhere).
+function IscrizioneCta({ light, title = <>Iscrizione ad<br />anni successivi</> }) {
   return (
     <div className="iscrizioni-cta">
       <h3 className={`iscrizioni-cta-title ${light ? 'white' : 'crimson'}`}>
-        Iscrizione ad<br />anni successivi
+        {title}
       </h3>
       <a
         href={SCUOLAPAY_URL}
@@ -129,9 +130,8 @@ export default function IscrizioniPage() {
       {/* PRIMO ANNO */}
       <div id="primo-anno" className="iscrizioni-section bg-white">
         <div className="iscrizioni-left">
-          <h2 className="iscrizioni-section-label crimson">Primo Anno</h2>
-          <div className="iscrizioni-spacer" />
-          <h3 className="iscrizioni-title crimson">Iscrizione<br />Primo Anno</h3>
+          <p className="iscrizioni-eyebrow">Primo anno</p>
+          <h2 className="iscrizioni-title crimson">Iscrizione<br />primo anno</h2>
           <p className="iscrizioni-desc">
             Hai scelto di iniziare la tua avventura al Liceo Montini: BENVENUTO!<br />
             Per completare l’iscrizione, accedi al modulo online di <strong>ScuolaPay</strong> e
@@ -140,16 +140,15 @@ export default function IscrizioniPage() {
           <PagamentiScuolaPay />
         </div>
         <div className="iscrizioni-right">
-          <IscrizioneCta />
+          <IscrizioneCta title={<>Iscrizione al<br />primo anno</>} />
         </div>
       </div>
 
       {/* ANNI SUCCESSIVI */}
       <div id="anni-successivi" className="iscrizioni-section bg-navy">
         <div className="iscrizioni-left">
-          <h2 className="iscrizioni-section-label white">Anni Successivi</h2>
-          <div className="iscrizioni-spacer" />
-          <h3 className="iscrizioni-title white">Iscrizione<br />Anni Successivi</h3>
+          <p className="iscrizioni-eyebrow light">Anni successivi</p>
+          <h2 className="iscrizioni-title white">Iscrizione<br />anni successivi</h2>
           <p className="iscrizioni-desc white-text">
             Anche quest’anno inizia la tua avventura al Liceo Montini.<br />
             Per completare l’iscrizione, accedi al modulo online di <strong>ScuolaPay</strong> e
@@ -165,9 +164,8 @@ export default function IscrizioniPage() {
       {/* TRASFERIMENTO */}
       <div id="trasferimento" className="iscrizioni-section bg-white">
         <div className="iscrizioni-left">
-          <h2 className="iscrizioni-section-label crimson">Trasferimento da altri istituti</h2>
-          <div className="iscrizioni-spacer" />
-          <h3 className="iscrizioni-title crimson">Trasferimento<br />da altri istituti</h3>
+          <p className="iscrizioni-eyebrow">Trasferimento</p>
+          <h2 className="iscrizioni-title crimson">Trasferimento<br />da altri istituti</h2>
           <p className="iscrizioni-desc">
             Hai scelto di cambiare scuola e di iscriverti al Montini: benvenuto.<br />
             Se sei già in accordo con la Presidenza e hai già ottenuto il nullaosta dall’istituto
@@ -184,7 +182,7 @@ export default function IscrizioniPage() {
           </p>
         </div>
         <div className="iscrizioni-right">
-          <IscrizioneCta />
+          <IscrizioneCta title={<>Iscrizione per<br />trasferimento</>} />
         </div>
       </div>
 

@@ -54,40 +54,28 @@ export default function BandiEuropeiPage() {
         </div>
       </section>
 
-      {/* One block per bando/progetto */}
-      {progetti.map((p, index) => {
-        const light = index % 2 === 0
-        return (
-          <section key={p.path} style={{ backgroundColor: light ? 'white' : '#001839', padding: '80px' }}>
-            <div style={{ maxWidth: '100%' }}>
-              <h2 style={{ fontSize: '40px', fontWeight: 900, color: light ? '#001839' : 'white', margin: '0 0 30px 0', lineHeight: 1.2 }}>
-                {p.title}
-              </h2>
-              <p style={{ fontSize: '16px', lineHeight: 1.8, color: light ? '#333' : 'white', marginBottom: '40px' }}>
-                {p.description}
-              </p>
+      {/* One block per bando/progetto: text on the left, link on the right (same layout as Circolari) */}
+      {progetti.map((p, index) => (
+        <section key={p.path} className="docsplit" style={index > 0 ? { borderTop: '1px solid #e6e9ee' } : undefined}>
+          <div className="docsplit-inner">
+            <div className="docsplit-text">
+              <h2 className="docsplit-title">{p.title}</h2>
+              <p>{p.description}</p>
+            </div>
+
+            <div>
+              <h2 className="docsplit-title">Documenti</h2>
               <Link
                 to={p.path}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '12px',
-                  backgroundColor: '#34b8fe',
-                  color: '#001839',
-                  padding: '14px 36px',
-                  borderRadius: '24px',
-                  textDecoration: 'none',
-                  fontWeight: 600,
-                  fontSize: '15px',
-                }}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', backgroundColor: '#001839', color: 'white', padding: '14px 36px', borderRadius: '6px', textDecoration: 'none', fontWeight: 600, fontSize: '15px' }}
               >
                 Vai al progetto
                 <span style={{ fontSize: '20px' }}>→</span>
               </Link>
             </div>
-          </section>
-        )
-      })}
+          </div>
+        </section>
+      ))}
 
       <CinqueMilleBlock />
       <ContributiBlock />

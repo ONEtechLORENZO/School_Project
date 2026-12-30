@@ -1,59 +1,107 @@
+import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import heroBg from '../assets/hero-bg.png'
+import iscrizioneBg from '../assets/iscrizione-primo.png'
 
-// Open Day dates, each linked to its own Google Form (public "viewform" links).
-const openDayDates = [
-  { label: '31 Ottobre', form: 'https://docs.google.com/forms/d/e/1FAIpQLScK9z92J6ht2ZoLi-H3OEA-xNiMlY_EPocGSBZ-PHwHC_pTQw/viewform' },
-  { label: '28 Novembre', form: 'https://docs.google.com/forms/d/e/1FAIpQLSc28hYXe-YfqrMXeZSg62QZ5v20HqDi3AxXwcEp_FxCsZfCgA/viewform' },
-  { label: '9 Gennaio', form: 'https://docs.google.com/forms/d/e/1FAIpQLSe0lfGdvyu3sh5iOHxQ_UswKFEjBK-2S7-H80Ku-F7iUpC6LA/viewform' },
+// Homepage slides. To change a slide, edit its entry here:
+//   image  – picture behind the text (a file in /Public, or an import from ../assets)
+//   eyebrow, title, text – the words on the slide
+//   cta    – button label, and the page it opens (`to` for pages of this site)
+const slides = [
+  {
+    image: '/hero-classico.jpg', // brighter copy of Liceo Classico Montini.png
+    position: 'center 40%',
+    eyebrow: 'Istituto G.B. Montini',
+    title: 'Liceo Classico',
+    text: 'Studiare per capire, capire per cambiare: la tradizione classica come chiave per leggere il presente.',
+    cta: { label: 'Scopri il Liceo Classico', to: '/liceo-classico-montini' },
+  },
+  {
+    // Compressed copy of "Teacher's Warm Smile in Class.png", so the homepage loads fast
+    image: '/hero-linguistico-2.jpg',
+    position: 'center 30%', // teacher is in the middle of the photo
+    eyebrow: 'Istituto G.B. Montini',
+    title: 'Liceo Linguistico',
+    text: 'Indirizzo economico-giuridico: lingue, cultura e strumenti per abitare un mondo senza confini.',
+    cta: { label: 'Scopri il Liceo Linguistico', to: '/linguistico-economico-giuridico' },
+  },
+  {
+    image: iscrizioneBg,
+    position: 'center 35%',
+    eyebrow: 'Anno scolastico 2027/2028',
+    title: 'Iscriviti al Montini',
+    text: 'Le iscrizioni sono aperte: scopri come entrare a far parte della nostra scuola.',
+    cta: { label: 'Iscriviti', to: '/iscrizioni' },
+  },
 ]
 
+const INTERVAL_MS = 6000
+
 export default function Hero() {
+  const [current, setCurrent] = useState(0)
+  const [paused, setPaused] = useState(false)
+
+  const goTo = useCallback((i) => setCurrent((i + slides.length) % slides.length), [])
+
+  useEffect(() => {
+    // No automatic movement for visitors who ask their system for reduced motion.
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    if (paused || reduceMotion) return undefined
+    const id = setTimeout(() => goTo(current + 1), INTERVAL_MS)
+    return () => clearTimeout(id)
+  }, [current, paused, goTo])
+
   return (
     <section
-      className="hero"
-      style={{
-        backgroundImage: `linear-gradient(to right, rgba(0,0,0,0.45) 40%, rgba(0,0,0,0.05) 100%), url(${heroBg})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center 35%',
-        backgroundRepeat: 'no-repeat',
-      }}
+      className="hero hero-carousel"
+      aria-roledescription="carousel"
+      aria-label="In evidenza"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
     >
-      <div className="hero-content hero-openday-hero">
-        <p className="hero-eyebrow">Istituto G.B. Montini</p>
-        <h1 className="hero-openday-h1">
-          <span>Montini Open Day</span>
-        </h1>
-        <p className="hero-openday-lead">Iscriviti all’Open Day dell’Istituto Montini.</p>
-        <ul className="hero-openday-list">
-          <li>Quando? Dalle ore 10.00 indicativamente fino alle 12.00.</li>
-          <li>Dove? In Corso di Porta Romana 105.</li>
-          <li>
-            Chi incontrerete? Il Rettore, il Presidente della Cooperativa, la Presidenza,
-            i professori, gli alunni e gli ex studenti.
-          </li>
-          <li>Vogliamo raccontarvi il nostro sogno: VI ASPETTIAMO!</li>
-          <li>Per iscriversi è necessario compilare il modulo per una delle date disponibili:</li>
-        </ul>
-        <div className="hero-openday-dates">
-          <span className="hero-openday-dates-label">Iscrizione -</span>
-          {openDayDates.map((d) => (
-            <a
-              key={d.label}
-              href={d.form}
-              target="_blank"
-              rel="noreferrer"
-              className="hero-openday-date"
-              title={`Prenota l'Open Day del ${d.label}`}
-              style={{ textDecoration: 'underline', textUnderlineOffset: '4px' }}
-            >
-              {d.label}
-            </a>
-          ))}
+      {slides.map((s, i) => (
+        <div
+          key={s.title}
+          className={`hero-slide${i === current ? ' is-active' : ''}`}
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`${i + 1} di ${slides.length}: ${s.title}`}
+          aria-hidden={i !== current}
+          style={{
+            backgroundImage: `linear-gradient(to right, rgba(0,0,0,0.6) 35%, rgba(0,0,0,0.1) 100%), url(${s.image})`,
+            backgroundPosition: s.position,
+          }}
+        >
+          <div className="hero-content">
+            <p className="hero-eyebrow">{s.eyebrow}</p>
+            <h1><span>{s.title}</span></h1>
+            <p className="hero-sub">{s.text}</p>
+            <Link to={s.cta.to} className="btn-crimson" tabIndex={i === current ? 0 : -1} style={{ fontSize: '17px', padding: '16px 34px' }}>
+              {s.cta.label} &nbsp;<i className="fas fa-arrow-right" style={{ fontSize: '13px' }}></i>
+            </Link>
+          </div>
         </div>
-        <Link to="/iscrizioni" className="btn-crimson" style={{ fontSize: '17px', padding: '16px 34px' }}>
-          Iscriviti al Montini &nbsp;<i className="fas fa-arrow-up-right-from-square" style={{ fontSize: '13px' }}></i>
-        </Link>
+      ))}
+
+      <button type="button" className="hero-arrow hero-arrow-prev" onClick={() => goTo(current - 1)} aria-label="Slide precedente">
+        <i className="fas fa-chevron-left"></i>
+      </button>
+      <button type="button" className="hero-arrow hero-arrow-next" onClick={() => goTo(current + 1)} aria-label="Slide successiva">
+        <i className="fas fa-chevron-right"></i>
+      </button>
+
+      <div className="hero-dots">
+        {slides.map((s, i) => (
+          <button
+            key={s.title}
+            type="button"
+            className={`hero-dot${i === current ? ' is-active' : ''}`}
+            onClick={() => goTo(i)}
+            aria-label={`Vai alla slide ${i + 1}: ${s.title}`}
+            aria-current={i === current}
+          />
+        ))}
       </div>
     </section>
   )

@@ -15,9 +15,9 @@ export default function LinguisticoPage() {
       <section
         className="hero"
         style={{
-          backgroundImage: `linear-gradient(to right, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.35) 100%), url(/LiceoLinguistico.jfif)`,
+          backgroundImage: `linear-gradient(to right, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.35) 100%), url("/hero-linguistico-2.jpg")`,
           backgroundSize: 'cover',
-          backgroundPosition: 'center 75%',
+          backgroundPosition: 'center 30%',
           backgroundRepeat: 'no-repeat',
         }}
       >
@@ -173,6 +173,11 @@ export default function LinguisticoPage() {
             <a href="/cambridge-exam-center" style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', backgroundColor: '#34b8fe', color: '#000', padding: '14px 36px', borderRadius: '6px', textDecoration: 'none', fontWeight: 600, fontSize: '15px', cursor: 'pointer' }}>
               Scopri di più
               <span style={{ fontSize: '20px' }}>→</span>
+            </a>
+            {/* Cambridge exam-centre document (IT060), from the school's Drive */}
+            <a href="https://drive.google.com/file/d/1ID-lfxtkf0D-PCaFwmPt0jzdnuAAPbaz/view?usp=sharing" target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', marginTop: '16px', border: '1px solid rgba(255,255,255,0.4)', color: 'white', padding: '13px 28px', borderRadius: '6px', textDecoration: 'none', fontWeight: 600, fontSize: '15px' }}>
+              <i className="fas fa-file-pdf" style={{ color: '#34b8fe' }}></i>
+              Sede d'esame Cambridge
             </a>
           </div>
         </div>

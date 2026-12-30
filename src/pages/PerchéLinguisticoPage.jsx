@@ -90,7 +90,7 @@ export default function PerchéLinguisticoPage() {
 
           <div style={{ marginTop: '40px', paddingTop: '40px', borderTop: '1px solid #e0e0e0' }}>
             <p style={{ fontSize: '15px', lineHeight: 1.8, color: '#666', margin: 0 }}>
-              Qui puoi scaricare il Piano dell'Offerta Formativa completo: <a href="https://docs.google.com/document/d/1GmMQM4AB1TjXbA06W6cauzvIMb_RQ3nB/edit?usp=sharing&ouid=104508161892343363028&rtpof=true&sd=true" target="_blank" rel="noreferrer" style={{ color: '#0078bd', textDecoration: 'none', fontWeight: 600, wordBreak: 'break-all' }}>https://docs.google.com/document/d/1GmMQM4AB1TjXbA06W6cauzvIMb_RQ3nB/edit</a>
+              Qui puoi scaricare il Piano dell'Offerta Formativa completo: <a href="https://drive.google.com/file/d/1UwZF31kqn9vZumsfLbSR1zzAK3fRl6aE/view?usp=sharing" target="_blank" rel="noreferrer" style={{ color: '#0078bd', textDecoration: 'none', fontWeight: 600 }}>PTOF del Liceo Linguistico</a>
             </p>
           </div>
         </div>
